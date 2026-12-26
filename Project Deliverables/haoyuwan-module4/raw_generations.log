@@ -1,0 +1,246 @@
+
+===== structured_prompt | 九一八事变 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "九一八事变",
+  "question": "九一八事变爆发于哪一年？",
+  "options": {
+    "A": "1931年",
+    "B": "1935年",
+    "C": "1937年",
+    "D": "1945年"
+  },
+  "answer": "A",
+  "analysis": "九一八事变发生于1931年9月18日，是中国抗日战争的起点，标志着中国局部抗战的开始。"
+}
+
+===== structured_prompt | 九一八事变 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "九一八事变", "question": "九一八事变爆发的主要原因是什么?", "options": {"A": "日本企图侵占中国东北地区", "B": "日本为了称霸亚洲", "C": "美国希望日本侵华", "D": "苏联需要扩大势力范围"}, "answer": "A", "analysis": "九一八事变爆发的主要原因是日本企图侵占中国东北地区，这符合题干所设问。”
+
+===== structured_prompt | 九一八事变 | idx=1 | attempt=1 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "九一八事变",
+  "question": "九一八事变爆发的主要原因是什么？",
+  "options": {
+    "A": "日本军国主义的扩张野心",
+    "B": "中国东北地区的经济落后",
+    "C": "东北地区的资源丰富",
+    "D": "东北地区的军事实力弱小"
+  },
+  "answer": "A",
+  "analysis": "九一八事变爆发的原因主要是日本军国主义的扩张野心。"
+}
+
+===== structured_prompt | 七七事变 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "七七事变",
+  "question": "七七事变发生在哪一年？",
+  "options": {
+    "A": "1937年7月7日",
+    "B": "1938年7月7日",
+    "C": "1945年7月7日",
+    "D": "1950年7月7日"
+  },
+  "answer": "A",
+  "analysis": "七七事变，又称卢沟桥事变，发生于1937年7月7日。"
+}
+
+===== structured_prompt | 七七事变 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "七七事变",
+  "question": "七七事变爆发的直接原因是",
+  "options": {
+    "A": "日本企图侵占中国东北地区",
+    "B": "日本军队在华北地区挑衅滋事",
+    "C": "中国人民抗日情绪高涨",
+    "D": "日本军国主义推行侵略扩张政策"
+  },
+  "answer": "A",
+  "analysis": "七七事变的发生直接原因是因为日本企图侵占中国东北地区，导致中日矛盾激化。"
+}
+
+===== structured_prompt | 百团大战 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "百团大战",
+  "question": "百团大战发生于哪一年？",
+  "options": {
+    "A": "1938年",
+    "B": "1940年",
+    "C": "1941年",
+    "D": "1945年"
+  },
+  "answer": "A",
+  "analysis": "百团大战发生于1938年。"
+}
+
+===== structured_prompt | 百团大战 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "百团大战",
+  "question": "百团大战的目的是什么？",
+  "options": {
+    "A": "打击日本侵略者，争取民族独立和人民解放",
+    "B": "推翻国民党政权，建立新中国",
+    "C": "实现社会主义现代化强国目标",
+    "D": "加强边疆建设，巩固国防安全"
+  },
+  "answer": "A",
+  "analysis": "百团大战是中国共产党领导下的八路军、新四军与日军在中国华北地区进行的一次规模最大、持续时间最长的战役，旨在打破日军对根据地的封锁，摧毁敌人的据点，振奋全国军民的抗日精神。因此，选项A正确。”
+}
+
+===== structured_prompt | 百团大战 | idx=1 | attempt=1 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "百团大战",
+  "question": "百团大战爆发的主要原因是（）。",
+  "options": {
+    "A": "八路军对日寇的英勇抵抗",
+    "B": "国民政府消极抗日政策的影响",
+    "C": "为了配合正面战场的作战",
+    "D": "争取国际援助和支持"
+  },
+  "answer": "A",
+  "analysis": "百团大战是抗日战争时期中国军队主动出击日军的一次大规模战役，其主要原因是八路军对日寇的英勇抵抗。"
+}
+
+===== structured_prompt | 重庆谈判 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "重庆谈判",
+  "question": "毛泽东参加重庆谈判的主要目的是（）？",
+  "options": {
+    "A": "争取国内和平，戳穿蒋介石假和平阴谋",
+    "B": "筹备召开政治协商会议",
+    "C": "把解放区政权建立起来",
+    "D": "扩大中国共产党在全中国的影响力"
+  },
+  "answer": "A",
+  "analysis": "毛泽东参加重庆谈判的主要目的是争取国内和平，戳穿蒋介石假和平阴谋。"
+}
+
+===== structured_prompt | 重庆谈判 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "重庆谈判",
+  "question": "为了争取和平建国，中共做出让步的原因是什么？",
+  "options": {
+    "A": "中共希望早日结束内战，实现全国统一。",
+    "B": "中共认为国民党军队不堪一击，无法抵挡解放军的进攻。",
+    "C": "中共希望通过和谈换取国际社会对国军的支持。",
+    "D": "中共希望通过和谈削弱国共双方的实力差距。"
+  },
+  "answer": "A",
+  "analysis": "中共作出让步是为了争取和平建国，早日结束内战，实现全国统一。"
+}
+
+===== structured_prompt | 人民解放战争 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "人民解放战争", "question": "哪一战役被称为'千里跃进大别山'？", "options": {"A":"辽沈战役","B":"淮海战役","C":"平津战役","D":"渡江战役"}, "answer": "B", "analysis": "千里跃进大别山是解放战争时期，中国人民解放军华东野战军在以刘伯承、陈毅、邓小平为首的中原局和粟裕等指挥下，在河南省南部地区对国民党军进行的一次大规模战略性进攻战役。" }
+
+===== structured_prompt | 人民解放战争 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "人民解放战争",
+  "question": "人民解放军为什么会千里跃进大别山？",
+  "options": {
+    "A": "为了避开国民党重兵防守的长江防线，向南发展，威胁南京和武汉，对国民党统治中心地区造成震动",
+    "B": "为了配合北平和平谈判",
+    "C": "为了彻底摧毁国民党在大陆的残余军事力量",
+    "D": "为了实现全国解放"
+  },
+  "answer": "A",
+  "analysis": "解放军千里跃进大别山是为了避开国民党重兵防守的长江防线，向南发展，威胁南京和武汉，对国民党统治中心地区造成震动。"
+}
+
+===== structured_prompt | 中华人民共和国成立 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "中华人民共和国成立", "question": "1949年10月1日，毛泽东在天安门城楼上向全世界庄严宣告中华人民共和国中央人民政府成立了，请问这是哪一年发生的事件？", "options": { "A": "1948年", "B": "1947年", "C": "1946年", "D": "1945年" }, "answer": "A", "analysis": "选项A正确，1949年10月1日，毛泽东主席在北京向全世界庄严宣告中华人民共和国中央人民政府成立了，标志着新中国的诞生。" }
+
+===== structured_prompt | 中华人民共和国成立 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "中华人民共和国成立",
+  "question": "中华人民共和国成立的主要原因和目的是什么？",
+  "options": {
+    "A": "推翻了封建帝制，建立了人民民主专政的新中国。",
+    "B": "为了实现民族独立和国家富强。",
+    "C": "为了摆脱西方列强的殖民统治。",
+    "D": "为了维护国家统一和社会稳定。",
+  },
+  "answer": "B",
+  "analysis": "中华人民共和国成立的主要原因是推翻了封建帝制，建立了人民民主专政的新中国，主要目的是为了实现民族独立和国家富强。"
+}
+
+===== structured_prompt | 中华人民共和国成立 | idx=1 | attempt=1 | mode=manual_qwen_chat =====
+{ "knowledge_point": "中华人民共和国成立", "question": "中华人民共和国成立的原因是什么?", "options": { "A": "推翻三座大山", "B": "实现民族独立", "C": "建立社会主义制度", "D": "发展生产力" }, "answer": "B", "analysis": "中华人民共和国的成立是为了实现民族独立。" }
+```
+
+===== structured_prompt | 抗美援朝战争 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "抗美援朝战争",
+  "question": "抗美援朝战争发生的时间是（）。",
+  "options": {
+    "A": "1950年10月",
+    "B": "1951年6月",
+    "C": "1952年7月",
+    "D": "1953年7月"
+  },
+  "answer": "A",
+  "analysis": "抗美援朝战争开始于1950年10月，结束于1953年7月。"
+}
+
+===== structured_prompt | 抗美援朝战争 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "抗美援朝战争",
+  "question": "抗美援朝战争爆发的主要原因是？",
+  "options": {
+    "A": "美国侵犯中国领土",
+    "B": "朝鲜半岛南北分裂",
+    "C": "美国干涉亚洲其他国家事务",
+    "D": "苏联威胁中国的安全"
+  },
+  "answer": "A",
+  "analysis": "抗美援朝战争爆发的主要原因是美国侵犯中国领土。"
+}
+
+===== structured_prompt | 土地改革 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "土地改革",
+  "question": "1950年6月，毛泽东主席向全党全国发出了《关于土地问题的指示》，指出要废除封建剥削的土地所有制，实行农民阶级的土地所有制，没收地主的土地，分给无地少地的贫苦农民，借以解放农村生产力，发展农业生产，为新中国的工业化开辟道路。这一指示在当时被称为什么？",
+  "options": {
+    "A": "土地革命",
+    "B": "农业合作化运动",
+    "C": "人民公社化运动",
+    "D": "家庭联产承包责任制"
+  },
+  "answer": "A",
+  "analysis": "1950年6月，毛泽东主席向全党全国发出了《关于土地问题的指示》，指出要废除封建剥削的土地所有制，实行农民阶级的土地所有制，没收地主的土地，分给无地少地的贫苦农民，借以解放农村生产力，发展农业生产，为新中国的工业化开辟道路。这一指示在当时被称为‘土地革命’。"
+}
+
+===== structured_prompt | 土地改革 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "土地改革",
+  "question": "（这里写题干，必须以？结尾）",
+  "options": {
+    "A": "（选项A）",
+    "B": "（选项B）",
+    "C": "（选项C）",
+    "D": "（选项D）"
+  },
+  "answer": "A",
+  "analysis": "（2句以内解析）"
+}
+
+===== structured_prompt | 第一个五年计划 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "第一个五年计划", "question": "（这里写题干，必须以？结尾）", "options": { "A": "（选项A）", "B": "（选项B）", "C": "（选项C）", "D": "（选项D）" }, "answer": "A", "analysis": "（2句以内解析）" }
+
+===== structured_prompt | 第一个五年计划 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "第一个五年计划", "question": "为了迅速改变落后的面貌，党中央决定实施第一个五年计划，为什么要优先发展重工业？", "options": { "A": "因为我国工业基础薄弱，需要大量资金投入", "B": "因为重工业可以为农业提供生产资料", "C": "因为重工业利润丰厚，有利于积累原始资本", "D": "因为重工业是国民经济的基础产业" }, "answer": "A", "analysis": "优先发展重工业的原因是我国工业基础薄弱，需要大量资金投入。" }
+
+===== structured_prompt | 三大改造 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "三大改造",
+  "question": "1956年底，我国基本完成对农业、手工业和资本主义工商业的社会主义改造，从此进入社会主义初级阶段，其意义在于？",
+  "options": {
+    "A": "确立了社会主义基本制度",
+    "B": "实现了从新民主主义向社会主义转变",
+    "C": "为实现国家富强民族振兴人民幸福奠定了坚实基础",
+    "D": "完成了中华民族有史以来最深刻的社会变革"
+  },
+  "answer": "A",
+  "analysis": "本题考查三大改造的意义。1956年底，我国基本完成对农业、手工业和资本主义工商业的社会主义改造，从此进入社会主义初级阶段，确立了社会主义基本制度，实现了生产资料私有制转变为社会主义公有制，故选A。"
+}
+
+===== structured_prompt | 三大改造 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "三大改造", "question": "三大改造的主要目的是什么?", "options": { "A": "实现把生产资料私有制转变为社会主义公有制", "B": "改变中国落后的农业国面貌", "C": "促进工业现代化和国防现代化建设", "D": "提高人民的生活水平"}, "answer": "A", "analysis": "三大改造实现了把生产资料私有制转变为社会主义公有制，这是我国历史上最深刻的社会变革。" }

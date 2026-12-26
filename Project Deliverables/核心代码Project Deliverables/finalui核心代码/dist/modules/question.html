@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文历史选择题生成</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --border: #dbe3f0;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success-bg: #eff6ff;
+      --success-border: #bfdbfe;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 36px auto;
+      padding: 0 18px;
+    }
+
+    .title {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .status,
+    .error {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .status {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: #991b1b;
+    }
+
+    .question-card {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.8;
+      display: none;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 10px 0 14px;
+    }
+
+    .option {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border: 1px solid #dbe3f0;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .answer,
+    .analysis {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #dbe3f0;
+    }
+  </style>
+
+<style id="demo-home-style">
+  .demo-home-link {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff !important;
+    text-decoration: none;
+    font: 700 14px/1.2 "Microsoft YaHei", Arial, sans-serif;
+    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);
+  }
+  .demo-home-link:hover { filter: brightness(1.05); }
+</style>
+</head>
+
+<body>
+<a class="demo-home-link" href="/">返回主界面</a>
+
+  <div class="container">
+    <div class="title">中文历史选择题生成</div>
+    <div class="subtitle">请输入一个历史知识点，系统将返回结构化选择题结果。</div>
+
+    <div class="card">
+      <label for="kp">历史知识点</label>
+      <textarea id="kp">洋务运动</textarea>
+
+      <div class="actions">
+        <button id="generateBtn">生成题目</button>
+        <button class="secondary" id="fillDemoBtn">填入示例</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <div id="error" class="error"></div>
+    </div>
+
+    <div id="resultCard" class="question-card">
+      <div class="meta">知识点：<span id="resultKp">-</span></div>
+      <div id="resultQuestion" class="question">-</div>
+      <div id="resultOptions"></div>
+      <div class="answer"><strong>答案：</strong><span id="resultAnswer">-</span></div>
+      <div class="analysis"><strong>解析：</strong><span id="resultAnalysis">-</span></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://127.0.0.1:8001/generate';
+
+    const kpInput = document.getElementById('kp');
+    const generateBtn = document.getElementById('generateBtn');
+    const fillDemoBtn = document.getElementById('fillDemoBtn');
+    let isGenerating = false;
+
+    const statusBox = document.getElementById('status');
+    const errorBox = document.getElementById('error');
+    const resultCard = document.getElementById('resultCard');
+    const resultKp = document.getElementById('resultKp');
+    const resultQuestion = document.getElementById('resultQuestion');
+    const resultOptions = document.getElementById('resultOptions');
+    const resultAnswer = document.getElementById('resultAnswer');
+    const resultAnalysis = document.getElementById('resultAnalysis');
+
+    function showStatus(msg) {
+      statusBox.style.display = 'block';
+      statusBox.textContent = msg;
+    }
+
+    function hideStatus() {
+      statusBox.style.display = 'none';
+      statusBox.textContent = '';
+    }
+
+    function showError(msg) {
+      errorBox.style.display = 'block';
+      errorBox.textContent = msg;
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+    }
+
+    function hideResult() {
+      resultCard.style.display = 'none';
+      resultOptions.innerHTML = '';
+    }
+
+    function renderResult(data) {
+      const kp = data.knowledge_point || '';
+      const question = data.question || '';
+      const options = data.options || {};
+      const answer = data.answer || '';
+      const analysis = data.analysis || data.explanation || '';
+
+      resultKp.textContent = kp || '未返回';
+      resultQuestion.textContent = question || '未返回题干';
+      resultOptions.innerHTML = '';
+
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const div = document.createElement('div');
+        div.className = 'option';
+        div.innerHTML = '<strong>' + key + '.</strong> ' + (options[key] || '未返回');
+        resultOptions.appendChild(div);
+      });
+
+      resultAnswer.textContent = answer || '未返回';
+      resultAnalysis.textContent = analysis || '未返回';
+      resultCard.style.display = 'block';
+    }
+
+    async function generateQuestion() {
+      if (isGenerating) return;
+      hideError();
+      hideResult();
+
+      const kp = kpInput.value.trim();
+      if (!kp) {
+        showError('请输入历史知识点。');
+        return;
+      }
+
+      showStatus('正在调用后端接口，请稍候...');
+      isGenerating = true;
+      generateBtn.disabled = true;
+      generateBtn.textContent = '生成中...';
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ knowledge_point: kp })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || ('接口返回错误：' + response.status));
+        }
+
+        renderResult(data);
+        showStatus('生成成功。');
+      } catch (err) {
+        hideStatus();
+        showError('调用失败：\\n\\n' + String(err));
+      } finally {
+        isGenerating = false;
+        generateBtn.disabled = false;
+        generateBtn.textContent = '生成题目';
+      }
+    }
+
+    generateBtn.addEventListener('click', generateQuestion);
+    fillDemoBtn.addEventListener('click', function () {
+      kpInput.value = '洋务运动';
+    });
+  </script>
+</body>
+
+</html>

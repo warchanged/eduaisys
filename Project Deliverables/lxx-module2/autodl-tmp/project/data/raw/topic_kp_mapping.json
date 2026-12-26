@@ -1,0 +1,1512 @@
+[
+  {
+    "topic_id": 1,
+    "topic_name": "中国早期人类的代表",
+    "kp_ids": [
+      "KP_7S1_01_001",
+      "KP_7S1_01_002",
+      "KP_7S1_01_003"
+    ],
+    "kp_names": [
+      "元谋人",
+      "北京人",
+      "山顶洞人"
+    ],
+    "relation": "partial",
+    "note": "中国早期人类代表 = 元谋人+北京人+山顶洞人"
+  },
+  {
+    "topic_id": 2,
+    "topic_name": "原始农耕生活",
+    "kp_ids": [
+      "KP_7S1_01_004",
+      "KP_7S1_01_005"
+    ],
+    "kp_names": [
+      "河姆渡人与稻作农业",
+      "半坡遗址与仰韶文化"
+    ],
+    "relation": "partial",
+    "note": "原始农耕生活 = 河姆渡人+半坡遗址"
+  },
+  {
+    "topic_id": 3,
+    "topic_name": "远古的传说",
+    "kp_ids": [
+      "KP_7S1_01_006",
+      "KP_7S1_01_007",
+      "KP_7S1_01_008"
+    ],
+    "kp_names": [
+      "良渚古城与中华文明起源",
+      "炎黄传说与华夏始祖",
+      "禅让制与尧舜禹"
+    ],
+    "relation": "partial",
+    "note": "远古的传说 = 良渚古城+炎黄传说+禅让制尧舜禹"
+  },
+  {
+    "topic_id": 4,
+    "topic_name": "夏商周的更替",
+    "kp_ids": [
+      "KP_7S1_02_001",
+      "KP_7S1_02_002",
+      "KP_7S1_02_003",
+      "KP_7S1_02_004"
+    ],
+    "kp_names": [
+      "夏朝的建立与世袭制",
+      "商朝的统治",
+      "西周的建立与分封制",
+      "西周的灭亡与礼乐制度"
+    ],
+    "relation": "partial",
+    "note": "夏商周的更替 = 夏朝建立+商朝统治+西周建立+西周灭亡"
+  },
+  {
+    "topic_id": 5,
+    "topic_name": "青铜器与甲骨文",
+    "kp_ids": [
+      "KP_7S1_02_010"
+    ],
+    "kp_names": [
+      "夏商周科技与文化——甲骨文与青铜器"
+    ],
+    "relation": "exact",
+    "note": "青铜器与甲骨文"
+  },
+  {
+    "topic_id": 6,
+    "topic_name": "动荡的春秋时期",
+    "kp_ids": [
+      "KP_7S1_02_005"
+    ],
+    "kp_names": [
+      "春秋争霸"
+    ],
+    "relation": "exact",
+    "note": "动荡的春秋时期 = 春秋争霸"
+  },
+  {
+    "topic_id": 7,
+    "topic_name": "战国时期的社会变化",
+    "kp_ids": [
+      "KP_7S1_02_006",
+      "KP_7S1_02_007"
+    ],
+    "kp_names": [
+      "战国七雄",
+      "商鞅变法"
+    ],
+    "relation": "partial",
+    "note": "战国时期的社会变化 = 战国七雄+商鞅变法"
+  },
+  {
+    "topic_id": 8,
+    "topic_name": "百家争鸣",
+    "kp_ids": [
+      "KP_7S1_02_008",
+      "KP_7S1_02_009"
+    ],
+    "kp_names": [
+      "百家争鸣",
+      "孔子与儒家思想"
+    ],
+    "relation": "partial",
+    "note": "百家争鸣 = 百家争鸣+孔子与儒家（KP拆分更细）"
+  },
+  {
+    "topic_id": 9,
+    "topic_name": "秦统一中国",
+    "kp_ids": [
+      "KP_7S1_03_001",
+      "KP_7S1_03_002",
+      "KP_7S1_03_003"
+    ],
+    "kp_names": [
+      "秦统一六国",
+      "秦朝中央集权制度",
+      "秦始皇巩固统一的措施"
+    ],
+    "relation": "partial",
+    "note": "秦统一中国 = 秦统一六国+中央集权制度+巩固统一措施"
+  },
+  {
+    "topic_id": 10,
+    "topic_name": "秦末农民大起义",
+    "kp_ids": [
+      "KP_7S1_03_004"
+    ],
+    "kp_names": [
+      "秦末农民起义"
+    ],
+    "relation": "exact",
+    "note": "秦末农民大起义"
+  },
+  {
+    "topic_id": 11,
+    "topic_name": "西汉建立和“文景之治”",
+    "kp_ids": [
+      "KP_7S1_03_005"
+    ],
+    "kp_names": [
+      "西汉建立与文景之治"
+    ],
+    "relation": "exact",
+    "note": "西汉建立和文景之治"
+  },
+  {
+    "topic_id": 12,
+    "topic_name": "汉武帝巩固大一统王朝",
+    "kp_ids": [
+      "KP_7S1_03_006"
+    ],
+    "kp_names": [
+      "汉武帝大一统"
+    ],
+    "relation": "exact",
+    "note": "汉武帝大一统"
+  },
+  {
+    "topic_id": 13,
+    "topic_name": "东汉的兴衰",
+    "kp_ids": [
+      "KP_7S1_03_007"
+    ],
+    "kp_names": [
+      "东汉的兴衰"
+    ],
+    "relation": "exact",
+    "note": "东汉的兴衰"
+  },
+  {
+    "topic_id": 14,
+    "topic_name": "沟通中外文明的“丝绸之路”",
+    "kp_ids": [
+      "KP_7S1_03_008"
+    ],
+    "kp_names": [
+      "丝绸之路"
+    ],
+    "relation": "exact",
+    "note": "丝绸之路"
+  },
+  {
+    "topic_id": 15,
+    "topic_name": "两汉的科技和文化",
+    "kp_ids": [
+      "KP_7S1_03_009"
+    ],
+    "kp_names": [
+      "秦汉科技与文化"
+    ],
+    "relation": "exact",
+    "note": "两汉科技与文化 = 秦汉科技与文化（含造纸术、张仲景等）"
+  },
+  {
+    "topic_id": 16,
+    "topic_name": "三国鼎立",
+    "kp_ids": [
+      "KP_7S1_04_001"
+    ],
+    "kp_names": [
+      "三国鼎立"
+    ],
+    "relation": "exact",
+    "note": "三国鼎立"
+  },
+  {
+    "topic_id": 17,
+    "topic_name": "西晋的短暂统一和北方各族的内迁",
+    "kp_ids": [
+      "KP_7S1_04_002"
+    ],
+    "kp_names": [
+      "西晋的统一与灭亡"
+    ],
+    "relation": "exact",
+    "note": "西晋的短暂统一和北方各族内迁"
+  },
+  {
+    "topic_id": 18,
+    "topic_name": "东晋南朝时期江南地区的开发",
+    "kp_ids": [
+      "KP_7S1_04_003"
+    ],
+    "kp_names": [
+      "东晋南朝与江南开发"
+    ],
+    "relation": "exact",
+    "note": "东晋南朝时期江南地区的开发"
+  },
+  {
+    "topic_id": 19,
+    "topic_name": "北魏政治和北方民族大交融",
+    "kp_ids": [
+      "KP_7S1_04_004"
+    ],
+    "kp_names": [
+      "北魏孝文帝改革"
+    ],
+    "relation": "exact",
+    "note": "北魏政治和北方民族大交融 = 北魏孝文帝改革"
+  },
+  {
+    "topic_id": 20,
+    "topic_name": "魏晋南北朝的科技与文化",
+    "kp_ids": [
+      "KP_7S1_04_005"
+    ],
+    "kp_names": [
+      "三国两晋南北朝科技与文化"
+    ],
+    "relation": "exact",
+    "note": "魏晋南北朝的科技与文化"
+  },
+  {
+    "topic_id": 21,
+    "topic_name": "隋朝的统一与灭亡",
+    "kp_ids": [
+      "KP_7S2_01_001",
+      "KP_7S2_01_002"
+    ],
+    "kp_names": [
+      "隋朝的统一与灭亡",
+      "大运河的开凿"
+    ],
+    "relation": "partial",
+    "note": "隋朝的统一与灭亡 = 隋朝统一+大运河（KP拆分更细）"
+  },
+  {
+    "topic_id": 22,
+    "topic_name": "从“贞观之治”到“开元盛世”",
+    "kp_ids": [
+      "KP_7S2_01_003",
+      "KP_7S2_01_004",
+      "KP_7S2_01_005"
+    ],
+    "kp_names": [
+      "唐朝建立与贞观之治",
+      "科举制度",
+      "开元盛世"
+    ],
+    "relation": "partial",
+    "note": "从贞观之治到开元盛世 = 贞观之治+科举制+开元盛世"
+  },
+  {
+    "topic_id": 23,
+    "topic_name": "盛唐气象",
+    "kp_ids": [
+      "KP_7S2_01_007",
+      "KP_7S2_01_008"
+    ],
+    "kp_names": [
+      "唐朝民族关系与对外交流",
+      "隋唐科技与文化"
+    ],
+    "relation": "partial",
+    "note": "盛唐气象 = 民族关系与对外交流+隋唐科技与文化"
+  },
+  {
+    "topic_id": 24,
+    "topic_name": "唐朝的中外文化交流",
+    "kp_ids": [
+      "KP_7S2_01_007"
+    ],
+    "kp_names": [
+      "唐朝民族关系与对外交流"
+    ],
+    "relation": "exact",
+    "note": "唐朝的中外文化交流（玄奘鉴真遣唐使）"
+  },
+  {
+    "topic_id": 25,
+    "topic_name": "安史之乱与唐朝衰亡",
+    "kp_ids": [
+      "KP_7S2_01_006"
+    ],
+    "kp_names": [
+      "安史之乱与唐朝衰亡"
+    ],
+    "relation": "exact",
+    "note": "安史之乱与唐朝衰亡"
+  },
+  {
+    "topic_id": 26,
+    "topic_name": "北宋的政治",
+    "kp_ids": [
+      "KP_7S2_02_001"
+    ],
+    "kp_names": [
+      "北宋的政治"
+    ],
+    "relation": "exact",
+    "note": "北宋的政治"
+  },
+  {
+    "topic_id": 27,
+    "topic_name": "辽、西夏与北宋的并立",
+    "kp_ids": [
+      "KP_7S2_02_002"
+    ],
+    "kp_names": [
+      "辽、西夏与北宋并立"
+    ],
+    "relation": "exact",
+    "note": "辽西夏与北宋并立"
+  },
+  {
+    "topic_id": 28,
+    "topic_name": "金与南宋的对峙",
+    "kp_ids": [
+      "KP_7S2_02_003"
+    ],
+    "kp_names": [
+      "金与南宋对峙"
+    ],
+    "relation": "exact",
+    "note": "金与南宋的对峙"
+  },
+  {
+    "topic_id": 29,
+    "topic_name": "宋代经济的发展",
+    "kp_ids": [
+      "KP_7S2_02_005"
+    ],
+    "kp_names": [
+      "宋元经济繁荣与商业发展"
+    ],
+    "relation": "exact",
+    "note": "宋代经济的发展 = 宋元经济繁荣与商业发展"
+  },
+  {
+    "topic_id": 30,
+    "topic_name": "蒙古族的兴起与元朝的建立",
+    "kp_ids": [
+      "KP_7S2_02_004"
+    ],
+    "kp_names": [
+      "元朝的建立与统一"
+    ],
+    "relation": "partial",
+    "note": "蒙古族的兴起与元朝建立 = 元朝的建立与统一"
+  },
+  {
+    "topic_id": 31,
+    "topic_name": "元朝的统治",
+    "kp_ids": [
+      "KP_7S2_02_004"
+    ],
+    "kp_names": [
+      "元朝的建立与统一"
+    ],
+    "relation": "partial",
+    "note": "元朝的统治（行省制度等，归入元朝KP）"
+  },
+  {
+    "topic_id": 32,
+    "topic_name": "宋元时期的都市和文化",
+    "kp_ids": [
+      "KP_7S2_02_005",
+      "KP_7S2_02_006"
+    ],
+    "kp_names": [
+      "宋元经济繁荣与商业发展",
+      "宋元科技与文化"
+    ],
+    "relation": "partial",
+    "note": "宋元时期的都市和文化 = 宋元经济+宋元科技与文化"
+  },
+  {
+    "topic_id": 33,
+    "topic_name": "宋元时期的科技与中外交通",
+    "kp_ids": [
+      "KP_7S2_02_006"
+    ],
+    "kp_names": [
+      "宋元科技与文化"
+    ],
+    "relation": "partial",
+    "note": "宋元时期的科技与中外交通 = 宋元科技与文化（活字印刷指南针等）"
+  },
+  {
+    "topic_id": 34,
+    "topic_name": "明朝统治",
+    "kp_ids": [
+      "KP_7S2_03_001"
+    ],
+    "kp_names": [
+      "明朝的建立与统治"
+    ],
+    "relation": "exact",
+    "note": "明朝统治 = 明朝的建立与统治"
+  },
+  {
+    "topic_id": 35,
+    "topic_name": "明朝的对外关系",
+    "kp_ids": [
+      "KP_7S2_03_002",
+      "KP_7S2_03_003"
+    ],
+    "kp_names": [
+      "郑和下西洋",
+      "戚继光抗倭与明朝边疆"
+    ],
+    "relation": "partial",
+    "note": "明朝的对外关系 = 郑和下西洋+戚继光抗倭"
+  },
+  {
+    "topic_id": 36,
+    "topic_name": "明朝的灭亡",
+    "kp_ids": [
+      "KP_7S2_03_004"
+    ],
+    "kp_names": [
+      "清朝的建立与巩固"
+    ],
+    "relation": "partial",
+    "note": "明朝的灭亡和清朝的建立（归入清朝KP）"
+  },
+  {
+    "topic_id": 37,
+    "topic_name": "统一多民族国家的巩固和发展",
+    "kp_ids": [
+      "KP_7S2_03_004",
+      "KP_7S2_03_005"
+    ],
+    "kp_names": [
+      "清朝的建立与巩固",
+      "清朝的边疆治理"
+    ],
+    "relation": "partial",
+    "note": "统一多民族国家的巩固和发展 = 清朝建立+边疆治理"
+  },
+  {
+    "topic_id": 38,
+    "topic_name": "清朝前期社会经济的发展",
+    "kp_ids": [
+      "KP_7S2_03_006"
+    ],
+    "kp_names": [
+      "清朝君主专制强化"
+    ],
+    "relation": "partial",
+    "note": "清朝前期社会经济的发展（含闭关锁国背景）"
+  },
+  {
+    "topic_id": 39,
+    "topic_name": "清朝君主专制的强化",
+    "kp_ids": [
+      "KP_7S2_03_006"
+    ],
+    "kp_names": [
+      "清朝君主专制强化"
+    ],
+    "relation": "exact",
+    "note": "清朝君主专制的强化 = 军机处+文字狱"
+  },
+  {
+    "topic_id": 40,
+    "topic_name": "明清时期的科技、建筑与文学艺术",
+    "kp_ids": [
+      "KP_7S2_03_007"
+    ],
+    "kp_names": [
+      "明清科技与文化"
+    ],
+    "relation": "exact",
+    "note": "明清时期的科技、建筑与文学艺术 = 明清科技与文化"
+  },
+  {
+    "topic_id": 41,
+    "topic_name": "鸦片战争",
+    "kp_ids": [
+      "KP_8S1_01_001",
+      "KP_8S1_01_002"
+    ],
+    "kp_names": [
+      "鸦片战争",
+      "《南京条约》及其影响"
+    ],
+    "relation": "partial",
+    "note": "鸦片战争 = 鸦片战争+南京条约（KP拆分）"
+  },
+  {
+    "topic_id": 42,
+    "topic_name": "第二次鸦片战争",
+    "kp_ids": [
+      "KP_8S1_01_003"
+    ],
+    "kp_names": [
+      "第二次鸦片战争"
+    ],
+    "relation": "exact",
+    "note": "第二次鸦片战争"
+  },
+  {
+    "topic_id": 43,
+    "topic_name": "太平天国运动",
+    "kp_ids": [
+      "KP_8S1_01_004"
+    ],
+    "kp_names": [
+      "太平天国运动"
+    ],
+    "relation": "exact",
+    "note": "太平天国运动"
+  },
+  {
+    "topic_id": 44,
+    "topic_name": "洋务运动",
+    "kp_ids": [
+      "KP_8S1_02_001"
+    ],
+    "kp_names": [
+      "洋务运动"
+    ],
+    "relation": "exact",
+    "note": "洋务运动"
+  },
+  {
+    "topic_id": 45,
+    "topic_name": "甲午中日战争与瓜分中国狂潮",
+    "kp_ids": [
+      "KP_8S1_02_002"
+    ],
+    "kp_names": [
+      "甲午中日战争与《马关条约》"
+    ],
+    "relation": "exact",
+    "note": "甲午中日战争与马关条约"
+  },
+  {
+    "topic_id": 46,
+    "topic_name": "戊戌变法",
+    "kp_ids": [
+      "KP_8S1_02_003"
+    ],
+    "kp_names": [
+      "戊戌变法"
+    ],
+    "relation": "exact",
+    "note": "戊戌变法"
+  },
+  {
+    "topic_id": 47,
+    "topic_name": "八国联军侵华战争",
+    "kp_ids": [
+      "KP_8S1_02_004"
+    ],
+    "kp_names": [
+      "义和团运动与八国联军侵华"
+    ],
+    "relation": "exact",
+    "note": "八国联军侵华战争 = 义和团+辛丑条约"
+  },
+  {
+    "topic_id": 48,
+    "topic_name": "革命先行者孙中山、辛亥革命、中华民国的创建",
+    "kp_ids": [
+      "KP_8S1_03_001",
+      "KP_8S1_03_002"
+    ],
+    "kp_names": [
+      "辛亥革命",
+      "中国同盟会与三民主义"
+    ],
+    "relation": "partial",
+    "note": "孙中山辛亥革命中华民国 = 辛亥革命+中国同盟会与三民主义"
+  },
+  {
+    "topic_id": 49,
+    "topic_name": "北洋政府的黑暗统治",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "北洋政府的黑暗统治 — 我们KP体系未覆盖，建议补充KP"
+  },
+  {
+    "topic_id": 50,
+    "topic_name": "新文化运动",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "新文化运动 — 我们KP体系未覆盖，建议补充KP"
+  },
+  {
+    "topic_id": 51,
+    "topic_name": "五四运动",
+    "kp_ids": [
+      "KP_8S1_04_001"
+    ],
+    "kp_names": [
+      "五四运动"
+    ],
+    "relation": "exact",
+    "note": "五四运动"
+  },
+  {
+    "topic_id": 52,
+    "topic_name": "中国共产党诞生",
+    "kp_ids": [
+      "KP_8S1_04_002"
+    ],
+    "kp_names": [
+      "中国共产党的成立"
+    ],
+    "relation": "exact",
+    "note": "中国共产党诞生"
+  },
+  {
+    "topic_id": 53,
+    "topic_name": "北伐战争",
+    "kp_ids": [
+      "KP_8S1_05_001"
+    ],
+    "kp_names": [
+      "北伐战争"
+    ],
+    "relation": "exact",
+    "note": "北伐战争"
+  },
+  {
+    "topic_id": 54,
+    "topic_name": "毛泽东开辟井冈山道路",
+    "kp_ids": [
+      "KP_8S1_05_002"
+    ],
+    "kp_names": [
+      "井冈山革命根据地"
+    ],
+    "relation": "exact",
+    "note": "毛泽东开辟井冈山道路"
+  },
+  {
+    "topic_id": 55,
+    "topic_name": "中国工农红军长征",
+    "kp_ids": [
+      "KP_8S1_05_003"
+    ],
+    "kp_names": [
+      "长征与遵义会议"
+    ],
+    "relation": "exact",
+    "note": "中国工农红军长征 = 长征与遵义会议"
+  },
+  {
+    "topic_id": 56,
+    "topic_name": "从九一八到西安事变",
+    "kp_ids": [
+      "KP_8S1_06_001"
+    ],
+    "kp_names": [
+      "九一八事变与西安事变"
+    ],
+    "relation": "exact",
+    "note": "从九一八到西安事变"
+  },
+  {
+    "topic_id": 57,
+    "topic_name": "七七事变与全民族抗战",
+    "kp_ids": [
+      "KP_8S1_06_002"
+    ],
+    "kp_names": [
+      "全面抗战的爆发"
+    ],
+    "relation": "exact",
+    "note": "七七事变与全民族抗战"
+  },
+  {
+    "topic_id": 58,
+    "topic_name": "正面战场和敌后战场的抗战",
+    "kp_ids": [
+      "KP_8S1_06_002",
+      "KP_8S1_06_003"
+    ],
+    "kp_names": [
+      "全面抗战的爆发",
+      "抗日战争的胜利"
+    ],
+    "relation": "partial",
+    "note": "正面战场和敌后战场的抗战（归入全面抗战+抗战胜利）"
+  },
+  {
+    "topic_id": 59,
+    "topic_name": "抗日战争的胜利",
+    "kp_ids": [
+      "KP_8S1_06_003"
+    ],
+    "kp_names": [
+      "抗日战争的胜利"
+    ],
+    "relation": "exact",
+    "note": "抗日战争的胜利"
+  },
+  {
+    "topic_id": 60,
+    "topic_name": "内战爆发",
+    "kp_ids": [
+      "KP_8S1_07_001"
+    ],
+    "kp_names": [
+      "解放战争与中华人民共和国成立"
+    ],
+    "relation": "partial",
+    "note": "内战爆发（归入解放战争KP）"
+  },
+  {
+    "topic_id": 61,
+    "topic_name": "人民解放战争的胜利",
+    "kp_ids": [
+      "KP_8S1_07_001"
+    ],
+    "kp_names": [
+      "解放战争与中华人民共和国成立"
+    ],
+    "relation": "exact",
+    "note": "人民解放战争的胜利"
+  },
+  {
+    "topic_id": 62,
+    "topic_name": "经济和社会生活的变化",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "近代经济和社会生活的变化 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 63,
+    "topic_name": "教育文化事业的发展",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "近代教育文化事业的发展 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 64,
+    "topic_name": "中华人民共和国成立",
+    "kp_ids": [
+      "KP_8S2_01_001"
+    ],
+    "kp_names": [
+      "中华人民共和国成立"
+    ],
+    "relation": "exact",
+    "note": "中华人民共和国成立"
+  },
+  {
+    "topic_id": 65,
+    "topic_name": "抗美援朝",
+    "kp_ids": [
+      "KP_8S2_01_002"
+    ],
+    "kp_names": [
+      "抗美援朝"
+    ],
+    "relation": "exact",
+    "note": "抗美援朝"
+  },
+  {
+    "topic_id": 66,
+    "topic_name": "土地改革",
+    "kp_ids": [
+      "KP_8S2_01_003"
+    ],
+    "kp_names": [
+      "土地改革"
+    ],
+    "relation": "exact",
+    "note": "土地改革"
+  },
+  {
+    "topic_id": 67,
+    "topic_name": "工业化的起步",
+    "kp_ids": [
+      "KP_8S2_02_001"
+    ],
+    "kp_names": [
+      "第一个五年计划"
+    ],
+    "relation": "exact",
+    "note": "工业化的起步 = 第一个五年计划"
+  },
+  {
+    "topic_id": 68,
+    "topic_name": "人民代表大会制度的确立",
+    "kp_ids": [
+      "KP_8S2_02_001"
+    ],
+    "kp_names": [
+      "第一个五年计划"
+    ],
+    "relation": "partial",
+    "note": "人民代表大会制度的确立（归入一五计划KP，可补充独立KP）"
+  },
+  {
+    "topic_id": 69,
+    "topic_name": "三大改造",
+    "kp_ids": [
+      "KP_8S2_02_002"
+    ],
+    "kp_names": [
+      "三大改造"
+    ],
+    "relation": "exact",
+    "note": "三大改造"
+  },
+  {
+    "topic_id": 70,
+    "topic_name": "艰辛探索",
+    "kp_ids": [
+      "KP_8S2_02_003"
+    ],
+    "kp_names": [
+      "社会主义建设的探索与曲折"
+    ],
+    "relation": "partial",
+    "note": "艰辛探索 = 大跃进+人民公社（归入探索与曲折KP）"
+  },
+  {
+    "topic_id": 71,
+    "topic_name": "建设成就",
+    "kp_ids": [
+      "KP_8S2_02_003"
+    ],
+    "kp_names": [
+      "社会主义建设的探索与曲折"
+    ],
+    "relation": "partial",
+    "note": "建设成就（两弹一星等，归入探索与曲折KP）"
+  },
+  {
+    "topic_id": 72,
+    "topic_name": "伟大的历史转折",
+    "kp_ids": [
+      "KP_8S2_03_001"
+    ],
+    "kp_names": [
+      "改革开放的决策"
+    ],
+    "relation": "exact",
+    "note": "伟大的历史转折 = 改革开放的决策（十一届三中全会）"
+  },
+  {
+    "topic_id": 73,
+    "topic_name": "经济体制改革",
+    "kp_ids": [
+      "KP_8S2_03_002"
+    ],
+    "kp_names": [
+      "农村和城市经济体制改革"
+    ],
+    "relation": "exact",
+    "note": "经济体制改革 = 农村和城市经济体制改革"
+  },
+  {
+    "topic_id": 74,
+    "topic_name": "对外开放",
+    "kp_ids": [
+      "KP_8S2_03_003"
+    ],
+    "kp_names": [
+      "对外开放格局的形成"
+    ],
+    "relation": "exact",
+    "note": "对外开放 = 对外开放格局的形成"
+  },
+  {
+    "topic_id": 75,
+    "topic_name": "建设中国特色社会主义",
+    "kp_ids": [
+      "KP_8S2_03_004"
+    ],
+    "kp_names": [
+      "建设中国特色社会主义"
+    ],
+    "relation": "exact",
+    "note": "建设中国特色社会主义"
+  },
+  {
+    "topic_id": 76,
+    "topic_name": "为实现中国梦而努力奋斗",
+    "kp_ids": [
+      "KP_8S2_03_005"
+    ],
+    "kp_names": [
+      "中国梦与新时代成就"
+    ],
+    "relation": "exact",
+    "note": "为实现中国梦而努力奋斗 = 中国梦与新时代成就"
+  },
+  {
+    "topic_id": 77,
+    "topic_name": "民族大团结",
+    "kp_ids": [
+      "KP_8S2_04_001"
+    ],
+    "kp_names": [
+      "民族区域自治制度"
+    ],
+    "relation": "exact",
+    "note": "民族大团结 = 民族区域自治制度"
+  },
+  {
+    "topic_id": 78,
+    "topic_name": "香港和澳门的回归、海峡两岸的交往",
+    "kp_ids": [
+      "KP_8S2_04_002",
+      "KP_8S2_04_003"
+    ],
+    "kp_names": [
+      "香港澳门回归",
+      "海峡两岸关系"
+    ],
+    "relation": "partial",
+    "note": "香港澳门回归、海峡两岸交往 = 香港澳门回归+海峡两岸关系"
+  },
+  {
+    "topic_id": 79,
+    "topic_name": "钢铁长城",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "钢铁长城（国防建设）— 我们KP体系未覆盖，建议补充"
+  },
+  {
+    "topic_id": 80,
+    "topic_name": "独立自主的和平外交",
+    "kp_ids": [
+      "KP_8S2_05_001"
+    ],
+    "kp_names": [
+      "独立自主的外交政策"
+    ],
+    "relation": "exact",
+    "note": "独立自主的和平外交 = 和平共处五项原则+万隆会议"
+  },
+  {
+    "topic_id": 81,
+    "topic_name": "外交事业的发展",
+    "kp_ids": [
+      "KP_8S2_05_002"
+    ],
+    "kp_names": [
+      "外交事业的重大发展"
+    ],
+    "relation": "exact",
+    "note": "外交事业的发展 = 恢复联合国席位+中美关系正常化"
+  },
+  {
+    "topic_id": 82,
+    "topic_name": "科技文化成就",
+    "kp_ids": [
+      "KP_8S2_06_001"
+    ],
+    "kp_names": [
+      "新中国科技文化成就"
+    ],
+    "relation": "exact",
+    "note": "科技文化成就 = 新中国科技文化成就"
+  },
+  {
+    "topic_id": 83,
+    "topic_name": "社会生活的变迁",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "社会生活的变迁 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 84,
+    "topic_name": "古代埃及",
+    "kp_ids": [
+      "KP_9S1_01_001"
+    ],
+    "kp_names": [
+      "古代埃及文明"
+    ],
+    "relation": "exact",
+    "note": "古代埃及"
+  },
+  {
+    "topic_id": 85,
+    "topic_name": "古代两河流域",
+    "kp_ids": [
+      "KP_9S1_01_002"
+    ],
+    "kp_names": [
+      "古代两河流域文明"
+    ],
+    "relation": "exact",
+    "note": "古代两河流域"
+  },
+  {
+    "topic_id": 86,
+    "topic_name": "古代印度",
+    "kp_ids": [
+      "KP_9S1_01_003"
+    ],
+    "kp_names": [
+      "古代印度文明与种姓制度"
+    ],
+    "relation": "exact",
+    "note": "古代印度 = 古代印度文明与种姓制度"
+  },
+  {
+    "topic_id": 87,
+    "topic_name": "希腊城邦和亚历山大帝国",
+    "kp_ids": [
+      "KP_9S1_02_001"
+    ],
+    "kp_names": [
+      "希腊城邦与民主政治"
+    ],
+    "relation": "exact",
+    "note": "希腊城邦和亚历山大帝国 = 希腊城邦与民主政治"
+  },
+  {
+    "topic_id": 88,
+    "topic_name": "罗马城邦和罗马帝国",
+    "kp_ids": [
+      "KP_9S1_02_002"
+    ],
+    "kp_names": [
+      "罗马的兴起与发展"
+    ],
+    "relation": "exact",
+    "note": "罗马城邦和罗马帝国 = 罗马的兴起与发展"
+  },
+  {
+    "topic_id": 89,
+    "topic_name": "希腊罗马古典文化",
+    "kp_ids": [
+      "KP_9S1_02_003"
+    ],
+    "kp_names": [
+      "希腊罗马古典文化"
+    ],
+    "relation": "exact",
+    "note": "希腊罗马古典文化"
+  },
+  {
+    "topic_id": 90,
+    "topic_name": "基督教的兴起和法兰克王国",
+    "kp_ids": [
+      "KP_9S1_03_001"
+    ],
+    "kp_names": [
+      "西欧封建制度与庄园"
+    ],
+    "relation": "partial",
+    "note": "基督教的兴起和法兰克王国（归入西欧封建制度与庄园）"
+  },
+  {
+    "topic_id": 91,
+    "topic_name": "西欧庄园",
+    "kp_ids": [
+      "KP_9S1_03_001"
+    ],
+    "kp_names": [
+      "西欧封建制度与庄园"
+    ],
+    "relation": "partial",
+    "note": "西欧庄园（归入西欧封建制度与庄园）"
+  },
+  {
+    "topic_id": 92,
+    "topic_name": "中世纪城市和大学的兴起",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "中世纪城市和大学的兴起 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 93,
+    "topic_name": "拜占庭帝国和《查士丁尼法典》",
+    "kp_ids": [
+      "KP_9S1_03_002"
+    ],
+    "kp_names": [
+      "拜占庭帝国与《查士丁尼法典》"
+    ],
+    "relation": "exact",
+    "note": "拜占庭帝国和《查士丁尼法典》"
+  },
+  {
+    "topic_id": 94,
+    "topic_name": "古代日本",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "古代日本 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 95,
+    "topic_name": "阿拉伯帝国",
+    "kp_ids": [
+      "KP_9S1_04_001"
+    ],
+    "kp_names": [
+      "阿拉伯帝国与伊斯兰文化"
+    ],
+    "relation": "exact",
+    "note": "阿拉伯帝国 = 阿拉伯帝国与伊斯兰文化"
+  },
+  {
+    "topic_id": 96,
+    "topic_name": "西欧经济和社会的发展",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "西欧经济和社会的发展 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 97,
+    "topic_name": "文艺复兴运动",
+    "kp_ids": [
+      "KP_9S1_05_001"
+    ],
+    "kp_names": [
+      "文艺复兴"
+    ],
+    "relation": "exact",
+    "note": "文艺复兴运动 = 文艺复兴"
+  },
+  {
+    "topic_id": 98,
+    "topic_name": "探寻新航路",
+    "kp_ids": [
+      "KP_9S1_05_002"
+    ],
+    "kp_names": [
+      "新航路的开辟"
+    ],
+    "relation": "exact",
+    "note": "探寻新航路 = 新航路的开辟"
+  },
+  {
+    "topic_id": 99,
+    "topic_name": "早期殖民掠夺",
+    "kp_ids": [
+      "KP_9S1_05_003"
+    ],
+    "kp_names": [
+      "早期殖民掠夺"
+    ],
+    "relation": "exact",
+    "note": "早期殖民掠夺"
+  },
+  {
+    "topic_id": 100,
+    "topic_name": "君主立宪制的英国",
+    "kp_ids": [
+      "KP_9S1_06_001"
+    ],
+    "kp_names": [
+      "英国资产阶级革命"
+    ],
+    "relation": "exact",
+    "note": "君主立宪制的英国 = 英国资产阶级革命"
+  },
+  {
+    "topic_id": 101,
+    "topic_name": "美国的独立",
+    "kp_ids": [
+      "KP_9S1_06_002"
+    ],
+    "kp_names": [
+      "美国独立战争"
+    ],
+    "relation": "exact",
+    "note": "美国的独立 = 美国独立战争"
+  },
+  {
+    "topic_id": 102,
+    "topic_name": "法国大革命和拿破仑帝国",
+    "kp_ids": [
+      "KP_9S1_06_003"
+    ],
+    "kp_names": [
+      "法国大革命与拿破仑帝国"
+    ],
+    "relation": "exact",
+    "note": "法国大革命和拿破仑帝国"
+  },
+  {
+    "topic_id": 103,
+    "topic_name": "俄国的改革",
+    "kp_ids": [
+      "KP_9S2_01_002"
+    ],
+    "kp_names": [
+      "俄国农奴制改革"
+    ],
+    "relation": "exact",
+    "note": "俄国的改革 = 俄国农奴制改革"
+  },
+  {
+    "topic_id": 104,
+    "topic_name": "美国内战",
+    "kp_ids": [
+      "KP_9S2_01_003"
+    ],
+    "kp_names": [
+      "美国内战（南北战争）"
+    ],
+    "relation": "exact",
+    "note": "美国内战 = 美国内战（南北战争）"
+  },
+  {
+    "topic_id": 105,
+    "topic_name": "日本明治维新",
+    "kp_ids": [
+      "KP_9S2_01_004"
+    ],
+    "kp_names": [
+      "日本明治维新"
+    ],
+    "relation": "exact",
+    "note": "日本明治维新"
+  },
+  {
+    "topic_id": 106,
+    "topic_name": "马克思主义的诞生和国际工人运动的兴起",
+    "kp_ids": [
+      "KP_9S1_07_002"
+    ],
+    "kp_names": [
+      "马克思主义的诞生"
+    ],
+    "relation": "exact",
+    "note": "马克思主义的诞生和国际工人运动的兴起"
+  },
+  {
+    "topic_id": 107,
+    "topic_name": "殖民地人民的反抗斗争",
+    "kp_ids": [
+      "KP_9S2_01_001"
+    ],
+    "kp_names": [
+      "殖民地人民的反抗斗争"
+    ],
+    "relation": "exact",
+    "note": "殖民地人民的反抗斗争"
+  },
+  {
+    "topic_id": 108,
+    "topic_name": "近代科学",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "近代科学（哥白尼牛顿等）— 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 109,
+    "topic_name": "近代文化",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "近代文化（贝多芬托尔斯泰等）— 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 110,
+    "topic_name": "第一次世界大战",
+    "kp_ids": [
+      "KP_9S2_03_001"
+    ],
+    "kp_names": [
+      "第一次世界大战"
+    ],
+    "relation": "exact",
+    "note": "第一次世界大战"
+  },
+  {
+    "topic_id": 111,
+    "topic_name": "列宁与十月革命",
+    "kp_ids": [
+      "KP_9S2_03_002"
+    ],
+    "kp_names": [
+      "俄国十月革命"
+    ],
+    "relation": "exact",
+    "note": "列宁与十月革命 = 俄国十月革命"
+  },
+  {
+    "topic_id": 112,
+    "topic_name": "《凡尔赛条约》和《九国公约》",
+    "kp_ids": [
+      "KP_9S2_03_003"
+    ],
+    "kp_names": [
+      "凡尔赛体系与华盛顿体系"
+    ],
+    "relation": "exact",
+    "note": "《凡尔赛条约》和《九国公约》 = 凡尔赛体系与华盛顿体系"
+  },
+  {
+    "topic_id": 113,
+    "topic_name": "苏联的社会主义建设",
+    "kp_ids": [
+      "KP_9S2_03_004"
+    ],
+    "kp_names": [
+      "苏联社会主义建设"
+    ],
+    "relation": "exact",
+    "note": "苏联的社会主义建设 = 苏联社会主义建设"
+  },
+  {
+    "topic_id": 114,
+    "topic_name": "亚非拉民族民主运动的高涨",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "亚非拉民族民主运动的高涨 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 115,
+    "topic_name": "罗斯福新政",
+    "kp_ids": [
+      "KP_9S2_04_001"
+    ],
+    "kp_names": [
+      "罗斯福新政"
+    ],
+    "relation": "exact",
+    "note": "罗斯福新政"
+  },
+  {
+    "topic_id": 116,
+    "topic_name": "法西斯国家的侵略扩张",
+    "kp_ids": [
+      "KP_9S2_04_002"
+    ],
+    "kp_names": [
+      "法西斯主义与第二次世界大战"
+    ],
+    "relation": "partial",
+    "note": "法西斯国家的侵略扩张（归入法西斯主义与二战KP）"
+  },
+  {
+    "topic_id": 117,
+    "topic_name": "第二次世界大战",
+    "kp_ids": [
+      "KP_9S2_04_002"
+    ],
+    "kp_names": [
+      "法西斯主义与第二次世界大战"
+    ],
+    "relation": "exact",
+    "note": "第二次世界大战 = 法西斯主义与第二次世界大战"
+  },
+  {
+    "topic_id": 118,
+    "topic_name": "冷战",
+    "kp_ids": [
+      "KP_9S2_05_001"
+    ],
+    "kp_names": [
+      "冷战"
+    ],
+    "relation": "exact",
+    "note": "冷战"
+  },
+  {
+    "topic_id": 119,
+    "topic_name": "战后资本主义的新变化",
+    "kp_ids": [
+      "KP_9S2_05_003"
+    ],
+    "kp_names": [
+      "二战后资本主义的新变化"
+    ],
+    "relation": "exact",
+    "note": "战后资本主义的新变化 = 二战后资本主义的新变化"
+  },
+  {
+    "topic_id": 120,
+    "topic_name": "社会主义的发展与挫折",
+    "kp_ids": [
+      "KP_9S2_05_002"
+    ],
+    "kp_names": [
+      "苏联解体与两极格局终结"
+    ],
+    "relation": "partial",
+    "note": "社会主义的发展与挫折（归入苏联解体KP）"
+  },
+  {
+    "topic_id": 121,
+    "topic_name": "亚非拉国家的新发展",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "亚非拉国家的新发展 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 122,
+    "topic_name": "第一次工业革命",
+    "kp_ids": [
+      "KP_9S1_07_001"
+    ],
+    "kp_names": [
+      "第一次工业革命"
+    ],
+    "relation": "exact",
+    "note": "第一次工业革命"
+  },
+  {
+    "topic_id": 123,
+    "topic_name": "第二次工业革命",
+    "kp_ids": [
+      "KP_9S2_02_001"
+    ],
+    "kp_names": [
+      "第二次工业革命"
+    ],
+    "relation": "exact",
+    "note": "第二次工业革命"
+  },
+  {
+    "topic_id": 124,
+    "topic_name": "工业化国家的社会变化",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "工业化国家的社会变化 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 125,
+    "topic_name": "不断发展的现代社会",
+    "kp_ids": [],
+    "kp_names": [],
+    "relation": "none",
+    "note": "不断发展的现代社会 — 我们KP体系未覆盖"
+  },
+  {
+    "topic_id": 126,
+    "topic_name": "联合国与世界贸易组织",
+    "kp_ids": [
+      "KP_9S2_06_002"
+    ],
+    "kp_names": [
+      "联合国与世界贸易组织"
+    ],
+    "relation": "exact",
+    "note": "联合国与世界贸易组织"
+  },
+  {
+    "topic_id": 127,
+    "topic_name": "冷战后的世界格局",
+    "kp_ids": [
+      "KP_9S2_06_001"
+    ],
+    "kp_names": [
+      "冷战后的世界格局"
+    ],
+    "relation": "exact",
+    "note": "冷战后的世界格局"
+  }
+]

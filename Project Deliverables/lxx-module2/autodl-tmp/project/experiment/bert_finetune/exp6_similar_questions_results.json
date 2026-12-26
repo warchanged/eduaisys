@@ -1,0 +1,51 @@
+{
+  "exp6a": {
+    "metrics": {
+      "Recall@1": 0.2793,
+      "Recall@3": 0.4505,
+      "Recall@5": 0.5135,
+      "NDCG@5": 0.2367,
+      "MRR": 0.3829
+    },
+    "n": 111
+  },
+  "exp6b": {
+    "metrics": {
+      "Recall@1": 0.982,
+      "Recall@3": 0.982,
+      "Recall@5": 0.982,
+      "NDCG@5": 0.9704,
+      "MRR": 0.9831
+    },
+    "n": 111
+  },
+  "exp6c": {
+    "metrics": {
+      "Recall@1": 0.5135,
+      "Recall@3": 0.6126,
+      "Recall@5": 0.7117,
+      "NDCG@5": 0.413,
+      "MRR": 0.591
+    },
+    "n": 111,
+    "gen_total": 553,
+    "pass_total": 413
+  },
+  "exp6d": {
+    "metrics": {
+      "Recall@1": 0.9099,
+      "Recall@3": 0.9459,
+      "Recall@5": 0.973,
+      "NDCG@5": 0.9267,
+      "MRR": 0.9358
+    },
+    "n": 111,
+    "llm_calls": 111
+  },
+  "config": {
+    "kp_verify_threshold": 0.3,
+    "llm_gen_per_q": 5,
+    "beta": 0.4,
+    "alpha": 0.3
+  }
+}

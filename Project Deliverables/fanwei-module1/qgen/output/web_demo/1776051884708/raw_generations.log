@@ -1,0 +1,18 @@
+
+===== structured_prompt | 洋务运动 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "洋务运动",
+  "question": "洋务派创办的第一所新式学堂是哪所？",
+  "options": {
+    "A": "京师同文馆",
+    "B": "天津北洋西学学堂",
+    "C": "上海南洋公学",
+    "D": "福建船政学堂"
+  },
+  "answer": "A",
+  "analysis": "洋务派创办的第一所新式学堂是京师同文馆。这所学堂于1862年在北京成立，其主要任务是培养翻译和外交人才。"
+}
+
+===== structured_prompt | 洋务运动 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{ "knowledge_point": "洋务运动", "question": "洋务运动兴起的主要目的是什么？", "options": { "A": "富国强兵", "B": "推翻清朝统治", "C": "发展资本主义经济", "D": "实现国家独立自主"}, "answer": "A", "analysis": "洋务运动兴起的目的是通过引进西方先进技术，创办近代军事工业和民用企业，实现富国强兵，抵御外来侵略。因此，答案选A。" }
+```

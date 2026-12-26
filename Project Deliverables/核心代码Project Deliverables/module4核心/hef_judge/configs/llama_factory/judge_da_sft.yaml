@@ -1,0 +1,40 @@
+# LLaMA-Factory Direct Assessment SFT 配置
+# 针对 RTX PRO 6000 / 96GB 优化
+
+### Model
+model_name_or_path: Qwen/Qwen3-8B
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: full
+flash_attn: fa2
+
+### Dataset
+dataset: prometheus_feedback
+template: qwen
+cutoff_len: 8192
+preprocessing_num_workers: 16
+overwrite_cache: true
+
+### Output
+output_dir: ./outputs/judge_da
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+overwrite_output_dir: true
+
+### Training (96GB GPU 优化)
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 2
+learning_rate: 2.0e-5
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+
+### Evaluation
+per_device_eval_batch_size: 16
+eval_strategy: steps
+eval_steps: 500

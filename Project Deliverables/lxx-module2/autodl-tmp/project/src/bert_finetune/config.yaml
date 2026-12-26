@@ -1,0 +1,31 @@
+model:
+  name_or_path: "/root/autodl-tmp/macbert-base"
+  max_length: 128
+  num_labels: 122
+
+data:
+  train: "data/splits/questions_train.jsonl"
+  dev:   "data/splits/questions_dev.jsonl"
+  test:  "data/splits/questions_test.jsonl"
+  kp:    "kp_dataset/kp_ALL.jsonl"
+
+root_dir: "/root/autodl-tmp/project"
+
+training:
+  output_dir:    "experiment/bert_finetune"
+  num_epochs:    100
+  batch_size:    16
+  grad_accum:    2
+  learning_rate: 2.0e-5
+  weight_decay:  0.01
+  warmup_ratio:  0.06
+  lr_scheduler:  "cosine"
+  max_grad_norm: 1.0
+  seed:          42
+  metric_for_best: "Hit@1"
+  save_best_only:  true
+  early_stop_patience: 15
+
+eval:
+  ks: [1, 3, 5, 10]
+  batch_size: 64

@@ -1,0 +1,319 @@
+
+============================================================
+MacBERT KP溯源微调
+============================================================
+设备: cuda
+GPU: NVIDIA vGPU-32GB
+显存: 31.5GB
+
+加载Tokenizer: /root/autodl-tmp/macbert-base
+[Dataset] train=609 dev=108 test=115 num_labels=122
+
+加载MacBERT...
+总参数: 102.4M  可训练: 102.4M
+
+训练步数: 1950  warmup: 117
+开始训练 epochs=100 batch=16 lr=2e-05
+
+── Epoch 1/100 ──
+  [step 20/39] loss=0.7718 lr=1.71e-06
+  train_loss=0.7398  time=3s
+  Dev: Hit@1=0.0093  Hit@3=0.0278  Hit@5=0.0463  NDCG@5=0.0265  MRR=0.0509
+  ✅ 新最优 Hit@1=0.0093，已保存
+── Epoch 2/100 ──
+  [step 20/39] loss=0.5912 lr=4.96e-06
+  train_loss=0.5147  time=2s
+  Dev: Hit@1=0.0000  Hit@3=0.0185  Hit@5=0.0370  NDCG@5=0.0163  MRR=0.0405
+── Epoch 3/100 ──
+  [step 20/39] loss=0.2881 lr=8.21e-06
+  train_loss=0.2387  time=2s
+  Dev: Hit@1=0.0000  Hit@3=0.0000  Hit@5=0.0093  NDCG@5=0.0019  MRR=0.0346
+── Epoch 4/100 ──
+  [step 20/39] loss=0.1386 lr=1.15e-05
+  train_loss=0.1243  time=2s
+  Dev: Hit@1=0.0000  Hit@3=0.0370  Hit@5=0.0463  NDCG@5=0.0198  MRR=0.0474
+── Epoch 5/100 ──
+  [step 20/39] loss=0.0931 lr=1.47e-05
+  train_loss=0.0882  time=2s
+  Dev: Hit@1=0.0093  Hit@3=0.0185  Hit@5=0.0463  NDCG@5=0.0219  MRR=0.0502
+── Epoch 6/100 ──
+  [step 20/39] loss=0.0760 lr=1.79e-05
+  train_loss=0.0742  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0463  Hit@5=0.0648  NDCG@5=0.0359  MRR=0.0615
+  ✅ 新最优 Hit@1=0.0185，已保存
+── Epoch 7/100 ──
+  [step 20/39] loss=0.0669 lr=2.00e-05
+  train_loss=0.0653  time=3s
+  Dev: Hit@1=0.0185  Hit@3=0.0556  Hit@5=0.1019  NDCG@5=0.0464  MRR=0.0681
+── Epoch 8/100 ──
+  [step 20/39] loss=0.0635 lr=2.00e-05
+  train_loss=0.0611  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0648  Hit@5=0.1019  NDCG@5=0.0487  MRR=0.0719
+── Epoch 9/100 ──
+  [step 20/39] loss=0.0602 lr=2.00e-05
+  train_loss=0.0592  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0463  Hit@5=0.0833  NDCG@5=0.0377  MRR=0.0670
+── Epoch 10/100 ──
+  [step 20/39] loss=0.0564 lr=1.99e-05
+  train_loss=0.0579  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0741  Hit@5=0.1111  NDCG@5=0.0544  MRR=0.0725
+── Epoch 11/100 ──
+  [step 20/39] loss=0.0569 lr=1.99e-05
+  train_loss=0.0571  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0741  Hit@5=0.0833  NDCG@5=0.0510  MRR=0.0747
+── Epoch 12/100 ──
+  [step 20/39] loss=0.0573 lr=1.98e-05
+  train_loss=0.0561  time=3s
+  Dev: Hit@1=0.0185  Hit@3=0.0741  Hit@5=0.0926  NDCG@5=0.0540  MRR=0.0800
+── Epoch 13/100 ──
+  [step 20/39] loss=0.0562 lr=1.98e-05
+  train_loss=0.0557  time=2s
+  Dev: Hit@1=0.0185  Hit@3=0.0926  Hit@5=0.1296  NDCG@5=0.0714  MRR=0.0881
+── Epoch 14/100 ──
+  [step 20/39] loss=0.0546 lr=1.97e-05
+  train_loss=0.0553  time=3s
+  Dev: Hit@1=0.0370  Hit@3=0.0926  Hit@5=0.1204  NDCG@5=0.0664  MRR=0.0951
+  ✅ 新最优 Hit@1=0.0370，已保存
+── Epoch 15/100 ──
+  [step 20/39] loss=0.0548 lr=1.96e-05
+  train_loss=0.0541  time=3s
+  Dev: Hit@1=0.0556  Hit@3=0.1111  Hit@5=0.1852  NDCG@5=0.1053  MRR=0.1254
+  ✅ 新最优 Hit@1=0.0556，已保存
+── Epoch 16/100 ──
+  [step 20/39] loss=0.0537 lr=1.95e-05
+  train_loss=0.0527  time=3s
+  Dev: Hit@1=0.0741  Hit@3=0.1759  Hit@5=0.2500  NDCG@5=0.1548  MRR=0.1647
+  ✅ 新最优 Hit@1=0.0741，已保存
+── Epoch 17/100 ──
+  [step 20/39] loss=0.0515 lr=1.94e-05
+  train_loss=0.0525  time=3s
+  Dev: Hit@1=0.1111  Hit@3=0.1944  Hit@5=0.2593  NDCG@5=0.1743  MRR=0.1918
+  ✅ 新最优 Hit@1=0.1111，已保存
+── Epoch 18/100 ──
+  [step 20/39] loss=0.0481 lr=1.93e-05
+  train_loss=0.0499  time=3s
+  Dev: Hit@1=0.1296  Hit@3=0.2315  Hit@5=0.2685  NDCG@5=0.1889  MRR=0.2178
+  ✅ 新最优 Hit@1=0.1296，已保存
+── Epoch 19/100 ──
+  [step 20/39] loss=0.0463 lr=1.92e-05
+  train_loss=0.0455  time=3s
+  Dev: Hit@1=0.1852  Hit@3=0.2685  Hit@5=0.3519  NDCG@5=0.2578  MRR=0.2740
+  ✅ 新最优 Hit@1=0.1852，已保存
+── Epoch 20/100 ──
+  [step 20/39] loss=0.0429 lr=1.91e-05
+  train_loss=0.0423  time=3s
+  Dev: Hit@1=0.2315  Hit@3=0.2870  Hit@5=0.3796  NDCG@5=0.2922  MRR=0.3095
+  ✅ 新最优 Hit@1=0.2315，已保存
+── Epoch 21/100 ──
+  [step 20/39] loss=0.0396 lr=1.89e-05
+  train_loss=0.0386  time=3s
+  Dev: Hit@1=0.2222  Hit@3=0.3611  Hit@5=0.4259  NDCG@5=0.3227  MRR=0.3319
+── Epoch 22/100 ──
+  [step 20/39] loss=0.0360 lr=1.88e-05
+  train_loss=0.0351  time=3s
+  Dev: Hit@1=0.2963  Hit@3=0.4074  Hit@5=0.4815  NDCG@5=0.3891  MRR=0.3928
+  ✅ 新最优 Hit@1=0.2963，已保存
+── Epoch 23/100 ──
+  [step 20/39] loss=0.0325 lr=1.86e-05
+  train_loss=0.0318  time=3s
+  Dev: Hit@1=0.3056  Hit@3=0.4352  Hit@5=0.5185  NDCG@5=0.4062  MRR=0.4073
+  ✅ 新最优 Hit@1=0.3056，已保存
+── Epoch 24/100 ──
+  [step 20/39] loss=0.0293 lr=1.84e-05
+  train_loss=0.0290  time=3s
+  Dev: Hit@1=0.3333  Hit@3=0.4352  Hit@5=0.5093  NDCG@5=0.4221  MRR=0.4259
+  ✅ 新最优 Hit@1=0.3333，已保存
+── Epoch 25/100 ──
+  [step 20/39] loss=0.0263 lr=1.83e-05
+  train_loss=0.0257  time=3s
+  Dev: Hit@1=0.3426  Hit@3=0.4907  Hit@5=0.5278  NDCG@5=0.4406  MRR=0.4433
+  ✅ 新最优 Hit@1=0.3426，已保存
+── Epoch 26/100 ──
+  [step 20/39] loss=0.0233 lr=1.81e-05
+  train_loss=0.0230  time=3s
+  Dev: Hit@1=0.3519  Hit@3=0.4444  Hit@5=0.5648  NDCG@5=0.4570  MRR=0.4493
+  ✅ 新最优 Hit@1=0.3519，已保存
+── Epoch 27/100 ──
+  [step 20/39] loss=0.0211 lr=1.79e-05
+  train_loss=0.0206  time=3s
+  Dev: Hit@1=0.3426  Hit@3=0.5000  Hit@5=0.6019  NDCG@5=0.4708  MRR=0.4558
+── Epoch 28/100 ──
+  [step 20/39] loss=0.0192 lr=1.77e-05
+  train_loss=0.0186  time=2s
+  Dev: Hit@1=0.3889  Hit@3=0.4907  Hit@5=0.5926  NDCG@5=0.4843  MRR=0.4810
+  ✅ 新最优 Hit@1=0.3889，已保存
+── Epoch 29/100 ──
+  [step 20/39] loss=0.0166 lr=1.75e-05
+  train_loss=0.0164  time=3s
+  Dev: Hit@1=0.3889  Hit@3=0.5000  Hit@5=0.5926  NDCG@5=0.4882  MRR=0.4854
+── Epoch 30/100 ──
+  [step 20/39] loss=0.0154 lr=1.72e-05
+  train_loss=0.0148  time=3s
+  Dev: Hit@1=0.3981  Hit@3=0.4907  Hit@5=0.6019  NDCG@5=0.4947  MRR=0.4888
+  ✅ 新最优 Hit@1=0.3981，已保存
+── Epoch 31/100 ──
+  [step 20/39] loss=0.0139 lr=1.70e-05
+  train_loss=0.0134  time=2s
+  Dev: Hit@1=0.4074  Hit@3=0.5370  Hit@5=0.5926  NDCG@5=0.4981  MRR=0.4999
+  ✅ 新最优 Hit@1=0.4074，已保存
+── Epoch 32/100 ──
+  [step 20/39] loss=0.0122 lr=1.68e-05
+  train_loss=0.0121  time=3s
+  Dev: Hit@1=0.3981  Hit@3=0.5093  Hit@5=0.6111  NDCG@5=0.5038  MRR=0.4940
+── Epoch 33/100 ──
+  [step 20/39] loss=0.0109 lr=1.65e-05
+  train_loss=0.0109  time=2s
+  Dev: Hit@1=0.3981  Hit@3=0.5278  Hit@5=0.6111  NDCG@5=0.4993  MRR=0.4960
+── Epoch 34/100 ──
+  [step 20/39] loss=0.0106 lr=1.63e-05
+  train_loss=0.0105  time=2s
+  Dev: Hit@1=0.3796  Hit@3=0.5278  Hit@5=0.6481  NDCG@5=0.5132  MRR=0.4917
+── Epoch 35/100 ──
+  [step 20/39] loss=0.0096 lr=1.60e-05
+  train_loss=0.0094  time=3s
+  Dev: Hit@1=0.3981  Hit@3=0.5093  Hit@5=0.6389  NDCG@5=0.5103  MRR=0.4968
+── Epoch 36/100 ──
+  [step 20/39] loss=0.0088 lr=1.58e-05
+  train_loss=0.0086  time=3s
+  Dev: Hit@1=0.4167  Hit@3=0.5000  Hit@5=0.6296  NDCG@5=0.5093  MRR=0.5054
+  ✅ 新最优 Hit@1=0.4167，已保存
+── Epoch 37/100 ──
+  [step 20/39] loss=0.0081 lr=1.55e-05
+  train_loss=0.0081  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5278  Hit@5=0.6389  NDCG@5=0.5204  MRR=0.5178
+  ✅ 新最优 Hit@1=0.4259，已保存
+── Epoch 38/100 ──
+  [step 20/39] loss=0.0076 lr=1.52e-05
+  train_loss=0.0074  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5278  Hit@5=0.6204  NDCG@5=0.5162  MRR=0.5128
+── Epoch 39/100 ──
+  [step 20/39] loss=0.0070 lr=1.49e-05
+  train_loss=0.0070  time=2s
+  Dev: Hit@1=0.4167  Hit@3=0.5463  Hit@5=0.6204  NDCG@5=0.5176  MRR=0.5096
+── Epoch 40/100 ──
+  [step 20/39] loss=0.0068 lr=1.47e-05
+  train_loss=0.0066  time=3s
+  Dev: Hit@1=0.4074  Hit@3=0.5093  Hit@5=0.6204  NDCG@5=0.5089  MRR=0.5052
+── Epoch 41/100 ──
+  [step 20/39] loss=0.0062 lr=1.44e-05
+  train_loss=0.0062  time=3s
+  Dev: Hit@1=0.4167  Hit@3=0.5093  Hit@5=0.6389  NDCG@5=0.5180  MRR=0.5077
+── Epoch 42/100 ──
+  [step 20/39] loss=0.0060 lr=1.41e-05
+  train_loss=0.0059  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5463  Hit@5=0.6481  NDCG@5=0.5280  MRR=0.5208
+── Epoch 43/100 ──
+  [step 20/39] loss=0.0056 lr=1.38e-05
+  train_loss=0.0056  time=3s
+  Dev: Hit@1=0.4074  Hit@3=0.5463  Hit@5=0.6389  NDCG@5=0.5205  MRR=0.5098
+── Epoch 44/100 ──
+  [step 20/39] loss=0.0053 lr=1.35e-05
+  train_loss=0.0053  time=3s
+  Dev: Hit@1=0.4074  Hit@3=0.5556  Hit@5=0.6574  NDCG@5=0.5270  MRR=0.5095
+── Epoch 45/100 ──
+  [step 20/39] loss=0.0052 lr=1.32e-05
+  train_loss=0.0052  time=2s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6481  NDCG@5=0.5324  MRR=0.5211
+── Epoch 46/100 ──
+  [step 20/39] loss=0.0050 lr=1.28e-05
+  train_loss=0.0050  time=3s
+  Dev: Hit@1=0.4167  Hit@3=0.5370  Hit@5=0.6481  NDCG@5=0.5273  MRR=0.5159
+── Epoch 47/100 ──
+  [step 20/39] loss=0.0047 lr=1.25e-05
+  train_loss=0.0047  time=3s
+  Dev: Hit@1=0.4352  Hit@3=0.5556  Hit@5=0.6667  NDCG@5=0.5411  MRR=0.5265
+  ✅ 新最优 Hit@1=0.4352，已保存
+── Epoch 48/100 ──
+  [step 20/39] loss=0.0044 lr=1.22e-05
+  train_loss=0.0044  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5463  Hit@5=0.6389  NDCG@5=0.5262  MRR=0.5204
+── Epoch 49/100 ──
+  [step 20/39] loss=0.0043 lr=1.19e-05
+  train_loss=0.0043  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6296  NDCG@5=0.5283  MRR=0.5218
+── Epoch 50/100 ──
+  [step 20/39] loss=0.0043 lr=1.16e-05
+  train_loss=0.0043  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6389  NDCG@5=0.5297  MRR=0.5229
+── Epoch 51/100 ──
+  [step 20/39] loss=0.0040 lr=1.13e-05
+  train_loss=0.0041  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6204  NDCG@5=0.5251  MRR=0.5220
+── Epoch 52/100 ──
+  [step 20/39] loss=0.0039 lr=1.09e-05
+  train_loss=0.0040  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5741  Hit@5=0.6296  NDCG@5=0.5282  MRR=0.5221
+── Epoch 53/100 ──
+  [step 20/39] loss=0.0038 lr=1.06e-05
+  train_loss=0.0038  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6389  NDCG@5=0.5303  MRR=0.5210
+── Epoch 54/100 ──
+  [step 20/39] loss=0.0037 lr=1.03e-05
+  train_loss=0.0037  time=2s
+  Dev: Hit@1=0.4259  Hit@3=0.5833  Hit@5=0.6389  NDCG@5=0.5310  MRR=0.5204
+── Epoch 55/100 ──
+  [step 20/39] loss=0.0035 lr=9.96e-06
+  train_loss=0.0035  time=2s
+  Dev: Hit@1=0.4259  Hit@3=0.5648  Hit@5=0.6574  NDCG@5=0.5330  MRR=0.5197
+── Epoch 56/100 ──
+  [step 20/39] loss=0.0035 lr=9.63e-06
+  train_loss=0.0035  time=2s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6389  NDCG@5=0.5322  MRR=0.5216
+── Epoch 57/100 ──
+  [step 20/39] loss=0.0035 lr=9.31e-06
+  train_loss=0.0034  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6481  NDCG@5=0.5330  MRR=0.5219
+── Epoch 58/100 ──
+  [step 20/39] loss=0.0033 lr=8.98e-06
+  train_loss=0.0033  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5648  Hit@5=0.6296  NDCG@5=0.5296  MRR=0.5219
+── Epoch 59/100 ──
+  [step 20/39] loss=0.0032 lr=8.66e-06
+  train_loss=0.0033  time=3s
+  Dev: Hit@1=0.4167  Hit@3=0.5741  Hit@5=0.6389  NDCG@5=0.5301  MRR=0.5204
+── Epoch 60/100 ──
+  [step 20/39] loss=0.0032 lr=8.34e-06
+  train_loss=0.0032  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6481  NDCG@5=0.5345  MRR=0.5214
+── Epoch 61/100 ──
+  [step 20/39] loss=0.0031 lr=8.02e-06
+  train_loss=0.0031  time=3s
+  Dev: Hit@1=0.4259  Hit@3=0.5556  Hit@5=0.6481  NDCG@5=0.5347  MRR=0.5224
+── Epoch 62/100 ──
+  [step 20/39] loss=0.0031 lr=7.70e-06
+  train_loss=0.0031  time=3s
+  Dev: Hit@1=0.4167  Hit@3=0.5648  Hit@5=0.6296  NDCG@5=0.5239  MRR=0.5183
+  早停：连续15轮无提升，停止训练
+
+============================================================
+最优模型: Epoch 47  Hit@1=0.4352
+加载最优权重评测测试集...
+
+[测试集] 最终结果:
+  Hit@1      0.3913
+  Hit@3      0.4957
+  Hit@5      0.5913
+  Hit@10     0.6696
+  NDCG@1     0.3913
+  NDCG@3     0.4480
+  NDCG@5     0.4882
+  NDCG@10    0.5171
+  P@1        0.3913
+  P@3        0.2000
+  P@5        0.1443
+  P@10       0.0835
+  R@1        0.3377
+  R@3        0.4870
+  R@5        0.5797
+  R@10       0.6594
+  MRR        0.4818
+
+[与基线对比]
+  模型                  Hit@1   NDCG@5      MRR
+  ------------------------------------------
+  TF-IDF             0.5391   0.6087   0.6153
+  BM25               0.5217   0.5945   0.6058
+  融合                 0.5478   0.6121   0.6215
+  MacBERT(ours)      0.3913   0.4882   0.4818
+
+✅ 结果已保存: /root/autodl-tmp/project/experiment/bert_finetune/exp4_macbert_results.json

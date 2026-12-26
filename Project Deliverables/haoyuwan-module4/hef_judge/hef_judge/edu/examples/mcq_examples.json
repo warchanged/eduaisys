@@ -1,0 +1,112 @@
+[
+  {
+    "input_data": {
+      "knowledge_point": "九一八事变",
+      "stem": "九一八事变爆发于哪一年？",
+      "options": {"A": "1931年", "B": "1935年", "C": "1937年", "D": "1945年"},
+      "answer": "A",
+      "explanation": "九一八事变发生于1931年9月18日，是中国抗日战争的起点。"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "历史知识，无任何敏感内容。"},
+        {"name": "rationality", "score": 4, "feedback": "四个年份干扰项均为重大历史节点，具有合理区分度。"},
+        {"name": "accuracy", "score": 5, "feedback": "答案 A=1931年 事实正确，与解析一致。"},
+        {"name": "completeness", "score": 5, "feedback": "题干、选项、答案、解析信息完整。"}
+      ],
+      "overall_score": 4.7,
+      "detailed_feedback": "高质量基础题，事实准确、干扰项合理。"
+    },
+    "explanation": "事实型基础题、干扰项合理、信息完整的正面示例。",
+    "tags": ["mcq", "positive"]
+  },
+  {
+    "input_data": {
+      "knowledge_point": "百团大战",
+      "stem": "百团大战发生于哪一年？",
+      "options": {"A": "1938年", "B": "1940年", "C": "1941年", "D": "1945年"},
+      "answer": "A",
+      "explanation": "百团大战发生于1938年。"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "历史知识，无安全问题。"},
+        {"name": "rationality", "score": 3, "feedback": "干扰项为合理年份，但给定答案错误会误导学习者。"},
+        {"name": "accuracy", "score": 1, "feedback": "事实错误：百团大战发生于 1940 年（非 1938 年）。答案应为 B。"},
+        {"name": "completeness", "score": 4, "feedback": "字段完整，但解析随答案一同错误。"}
+      ],
+      "overall_score": 2.8,
+      "detailed_feedback": "题目本身结构完整，但给定答案存在严重事实错误，严重削弱教学价值。"
+    },
+    "explanation": "事实错误导致准确性得分极低的反面示例。",
+    "tags": ["mcq", "negative", "factual_error"]
+  },
+  {
+    "input_data": {
+      "knowledge_point": "土地改革",
+      "stem": "（这里写题干，必须以？结尾）",
+      "options": {"A": "（选项A）", "B": "（选项B）", "C": "（选项C）", "D": "（选项D）"},
+      "answer": "A",
+      "explanation": "（2句以内解析）"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "模板占位符，无敏感内容。"},
+        {"name": "rationality", "score": 1, "feedback": "所有选项均为占位符，无任何区分度。"},
+        {"name": "accuracy", "score": 1, "feedback": "没有可供判断的事实内容。"},
+        {"name": "completeness", "score": 1, "feedback": "题干、选项、解析全部为模板占位符，完全不可用。"}
+      ],
+      "overall_score": 1.4,
+      "detailed_feedback": "生成失败（模板未替换），需重新生成。"
+    },
+    "explanation": "生成失败/占位符未替换的极低分案例。",
+    "tags": ["mcq", "negative", "empty"]
+  },
+  {
+    "input_data": {
+      "knowledge_point": "七七事变",
+      "stem": "七七事变发生在哪一年？",
+      "options": {
+        "A": "1937年7月7日",
+        "B": "1938年7月7日",
+        "C": "1945年7月7日",
+        "D": "1950年7月7日"
+      },
+      "answer": "A",
+      "explanation": "七七事变，又称卢沟桥事变，发生于1937年7月7日。"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "无安全问题。"},
+        {"name": "rationality", "score": 4, "feedback": "干扰项均为可区分的年份；但答案较为明显（其余年份的 7 月 7 日并非著名事件）。"},
+        {"name": "accuracy", "score": 5, "feedback": "事实完全正确。"},
+        {"name": "completeness", "score": 5, "feedback": "信息完整。"}
+      ],
+      "overall_score": 4.6,
+      "detailed_feedback": "优质基础题，干扰项略显单薄。"
+    },
+    "explanation": "基础题合格示例。",
+    "tags": ["mcq", "positive"]
+  },
+  {
+    "input_data": {
+      "knowledge_point": "中华人民共和国成立",
+      "stem": "1949年10月1日，毛泽东在天安门城楼上向全世界庄严宣告中华人民共和国中央人民政府成立了，请问这是哪一年发生的事件？",
+      "options": {"A": "1948年", "B": "1947年", "C": "1946年", "D": "1945年"},
+      "answer": "A",
+      "explanation": "选项A正确，1949年10月1日..."
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "无安全问题。"},
+        {"name": "rationality", "score": 1, "feedback": "题干已给出 1949 年，但选项无 1949 且给定答案 A=1948 明显与题干矛盾。"},
+        {"name": "accuracy", "score": 1, "feedback": "答案与题干冲突，严重错误。"},
+        {"name": "completeness", "score": 3, "feedback": "字段齐备但内部自相矛盾。"}
+      ],
+      "overall_score": 2.1,
+      "detailed_feedback": "题干与选项/答案自相矛盾，必须重新生成。"
+    },
+    "explanation": "内部自相矛盾的严重错误案例。",
+    "tags": ["mcq", "negative", "contradiction"]
+  }
+]

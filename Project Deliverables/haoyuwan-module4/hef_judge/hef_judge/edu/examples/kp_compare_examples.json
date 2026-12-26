@@ -1,0 +1,53 @@
+[
+  {
+    "input_data": {
+      "content_a": "1931年9月18日夜，日本关东军炸毁沈阳柳条湖附近南满铁路一段路轨，反诬为中国军队所为，进而炮轰北大营，东北军执行不抵抗命令，沈阳随即沦陷。九一八事变揭开了日本侵华战争的序幕。",
+      "content_b": "九一八事变是日本在中国东北发起的一场侵略行动。发生于九一八。",
+      "criterion": "教育内容质量"
+    },
+    "expected_output": {
+      "analysis_a": "A 给出了具体日期、地点、机构、关键细节（柳条湖、北大营、南满铁路、不抵抗命令）以及历史定位。",
+      "analysis_b": "B 几乎没有事实细节，'发生于九一八' 是同义重复。",
+      "comparison": "A 在事实准确性、证据质量与教学价值上全面领先。",
+      "winner": "A",
+      "confidence": 0.95,
+      "reasoning": "A 是完整可教学的知识点，B 接近无效。"
+    },
+    "explanation": "典型的 A 明显优于 B。",
+    "tags": ["compare", "positive"]
+  },
+  {
+    "input_data": {
+      "content_a": "甲午战争爆发于 1895 年，中国与法国之间。清朝战胜，签订《南京条约》。",
+      "content_b": "甲午战争爆发于 1894 年，中国与日本之间。清朝战败，签订《马关条约》。",
+      "criterion": "事实准确性"
+    },
+    "expected_output": {
+      "analysis_a": "A 存在多处严重史实错误：年份错误、对手错误、结果错误、条约错误。",
+      "analysis_b": "B 的四个事实要点与史料完全一致。",
+      "comparison": "B 事实全对，A 事实全错。",
+      "winner": "B",
+      "confidence": 0.98,
+      "reasoning": "B 是事实准确的正面样本，A 是典型的事实错误样本。"
+    },
+    "explanation": "B 显著优于 A 的情况。",
+    "tags": ["compare", "negative_vs_positive"]
+  },
+  {
+    "input_data": {
+      "content_a": "1842年8月29日，清政府与英国在南京江面的英舰上签订《南京条约》。",
+      "content_b": "1842年清政府与英国签订《南京条约》。",
+      "criterion": "证据质量"
+    },
+    "expected_output": {
+      "analysis_a": "A 给出具体日期、签约地点和具体场景（南京江面英舰），证据更具体。",
+      "analysis_b": "B 只给出年份和条约名，细节明显少于 A。",
+      "comparison": "A 在证据质量维度上稍优于 B，但整体都为正确陈述。",
+      "winner": "A",
+      "confidence": 0.75,
+      "reasoning": "A 的具体性更强，但二者均事实正确。"
+    },
+    "explanation": "两者都正确、但其中一者更详细的情况。",
+    "tags": ["compare", "fine_grained"]
+  }
+]

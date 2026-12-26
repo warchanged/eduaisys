@@ -1,0 +1,40 @@
+{
+    "prometheus_feedback": {
+        "file_name": "prometheus_feedback.json",
+        "formatting": "alpaca",
+        "columns": {
+            "prompt": "instruction",
+            "query": "input",
+            "response": "output"
+        }
+    },
+    "judgelm_pairwise": {
+        "file_name": "judgelm_pairwise.json",
+        "formatting": "alpaca",
+        "columns": {
+            "prompt": "instruction",
+            "query": "input",
+            "response": "output"
+        }
+    },
+    "saferlhf_dpo": {
+        "file_name": "saferlhf_dpo.json",
+        "formatting": "alpaca",
+        "ranking": true,
+        "columns": {
+            "prompt": "instruction",
+            "query": "input",
+            "chosen": "chosen",
+            "rejected": "rejected"
+        }
+    },
+    "saferlhf_sft": {
+        "file_name": "saferlhf_sft.json",
+        "formatting": "alpaca",
+        "columns": {
+            "prompt": "instruction",
+            "query": "input",
+            "response": "output"
+        }
+    }
+}

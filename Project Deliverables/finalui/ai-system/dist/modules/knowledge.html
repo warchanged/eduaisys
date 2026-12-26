@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史题目智能分析系统</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f0f4fb; color: #1e293b; }
+  header { background: #1b2a4a; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 20px; }
+  header span { font-size: 13px; color: #93c5fd; }
+  .container { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
+  .input-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .input-card h2 { font-size: 16px; color: #1b2a4a; margin-bottom: 12px; }
+  textarea { width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 14px; font-family: inherit; resize: vertical; min-height: 100px; outline: none; transition: border 0.2s; }
+  textarea:focus { border-color: #2563eb; }
+  .controls { display: flex; gap: 16px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .control-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  label { color: #64748b; white-space: nowrap; }
+  select, input[type=range] { border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 14px; }
+  input[type=range] { width: 100px; cursor: pointer; }
+  .k-val { font-weight: bold; color: #2563eb; min-width: 16px; }
+  .btn-group { display: flex; gap: 10px; margin-left: auto; }
+  .btn { padding: 9px 24px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit; font-weight: bold; transition: all 0.2s; }
+  .btn-kp  { background: #2563eb; color: white; }
+  .btn-kp:hover  { background: #1d4ed8; }
+  .btn-rec { background: #059669; color: white; }
+  .btn-rec:hover { background: #047857; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .results-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .results-row { grid-template-columns: 1fr; } }
+  .result-card { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+  .result-card .card-header { padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+  .card-header-kp  { background: #1b2a4a; }
+  .card-header-rec { background: #065f46; }
+  .card-header h3 { color: white; font-size: 15px; flex: 1; }
+  .card-header .tag { background: rgba(255,255,255,0.2); color: white; font-size: 12px; padding: 2px 8px; border-radius: 12px; }
+  .card-body { padding: 16px; }
+  .loading { text-align: center; color: #94a3b8; padding: 40px; font-size: 14px; }
+  .empty { text-align: center; color: #cbd5e1; padding: 40px; font-size: 13px; }
+  /* KP结果 */
+  .kp-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; position: relative; }
+  .kp-item:last-child { margin-bottom: 0; }
+  .kp-rank { position: absolute; top: 10px; right: 12px; background: #2563eb; color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+  .kp-name { font-weight: bold; font-size: 14px; color: #1b2a4a; margin-bottom: 6px; }
+  .kp-summary { font-size: 12px; color: #64748b; margin-bottom: 8px; line-height: 1.5; }
+  .kp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .kp-kw { background: #eff6ff; color: #2563eb; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+  .score-bar { height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 8px; }
+  .score-fill { height: 4px; background: linear-gradient(90deg, #2563eb, #7c3aed); border-radius: 2px; }
+  .score-text { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+  /* 题目结果 */
+  .q-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; position: relative; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-rank { position: absolute; top: 10px; right: 12px; background: #059669; color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+  .q-content { font-size: 13px; color: #1e293b; line-height: 1.6; margin-bottom: 8px; }
+  .q-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; }
+  .q-choice { font-size: 12px; color: #64748b; padding: 3px 6px; border-radius: 4px; }
+  .q-choice.correct { background: #f0fdf4; color: #059669; font-weight: bold; }
+  .q-origin { font-size: 11px; color: #94a3b8; }
+  .q-kps { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .q-kp-tag { background: #f0f4fb; color: #64748b; font-size: 10px; padding: 1px 6px; border-radius: 4px; }
+  /* 系统信息 */
+  .sys-info { background: white; border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; font-size: 12px; color: #64748b; display: flex; gap: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .sys-info span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #059669; }
+</style>
+
+<style id="demo-home-style">
+  .demo-home-link {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff !important;
+    text-decoration: none;
+    font: 700 14px/1.2 "Microsoft YaHei", Arial, sans-serif;
+    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);
+  }
+  .demo-home-link:hover { filter: brightness(1.05); }
+</style>
+</head>
+<body>
+<a class="demo-home-link" href="/">返回主界面</a>
+
+<header>
+  <div>
+    <h1>📚 初中历史题目智能分析系统</h1>
+    <span>基于双路融合溯源与语义检索 · 硕士毕业设计演示</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="sys-info" id="sysInfo">
+    <span><div class="dot"></div> 系统加载中...</span>
+  </div>
+
+  <div class="input-card">
+    <h2>输入题目文本</h2>
+    <textarea id="queryInput" placeholder="请粘贴或输入初中历史题目正文，例如：
+考古学家在北京人遗址发现了近10万件石器，包括刮削器、尖状器、石锤等。这些石器从早期到晚期有明显变化，打制技术逐步提高。这表明北京人（  ）"></textarea>
+    
+    <div class="controls">
+      <div class="control-item">
+        <label>返回数量 K =</label>
+        <input type="range" id="kSlider" min="1" max="10" value="5" oninput="document.getElementById('kVal').textContent=this.value">
+        <span class="k-val" id="kVal">5</span>
+      </div>
+      <div class="control-item">
+        <label>BERT权重 α =</label>
+        <select id="alphaSelect">
+          <option value="0.1">0.1</option>
+          <option value="0.2">0.2</option>
+          <option value="0.3" selected>0.3（最优）</option>
+          <option value="0.4">0.4</option>
+          <option value="0.5">0.5</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-kp" onclick="doKpTrace()">🔍 知识点溯源</button>
+        <button class="btn btn-rec" onclick="doRecommend()">📋 相似题推荐</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-row">
+    <div class="result-card">
+      <div class="card-header card-header-kp">
+        <h3>🎯 知识点溯源结果</h3>
+        <span class="tag" id="kpTag">MacBERT + BM25 融合</span>
+      </div>
+      <div class="card-body" id="kpResults">
+        <div class="empty">点击"知识点溯源"按钮开始分析</div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="card-header card-header-rec">
+        <h3>📖 相似题推荐结果</h3>
+        <span class="tag" id="recTag">KP过滤 + SBERT 精排</span>
+      </div>
+      <div class="card-body" id="recResults">
+        <div class="empty">点击"相似题推荐"按钮开始推荐</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = 'http://127.0.0.1:8002';
+
+// 加载系统状态
+async function loadStatus() {
+  try {
+    const r = await fetch(API_BASE + "/api/status");
+    const d = await r.json();
+    document.getElementById("sysInfo").innerHTML = `
+      <span><div class="dot"></div> 系统就绪</span>
+      <span>📚 知识点: <b>${d.kp_count}</b> 个</span>
+      <span>📝 题目库: <b>${d.question_count}</b> 道</span>
+    `;
+  } catch(e) {
+    document.getElementById("sysInfo").innerHTML = `<span>⏳ 系统初始化中，请稍候...</span>`;
+    setTimeout(loadStatus, 3000);
+  }
+}
+loadStatus();
+
+function getQuery() {
+  return document.getElementById("queryInput").value.trim();
+}
+function getK() {
+  return parseInt(document.getElementById("kSlider").value);
+}
+function getAlpha() {
+  return parseFloat(document.getElementById("alphaSelect").value);
+}
+
+async function doKpTrace() {
+  const query = getQuery();
+  if (!query) { alert("请输入题目文本"); return; }
+  
+  document.getElementById("kpResults").innerHTML = '<div class="loading">⏳ 分析中...</div>';
+  document.getElementById("kpTag").textContent = "分析中...";
+  
+  try {
+    const resp = await fetch(API_BASE + "/api/kp_trace", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ query, k: getK(), alpha: getAlpha() })
+    });
+    const data = await resp.json();
+    
+    if (data.error) {
+      document.getElementById("kpResults").innerHTML = `<div class="empty">❌ ${data.error}</div>`;
+      return;
+    }
+    
+    document.getElementById("kpTag").textContent = `α=${data.alpha} · ${data.elapsed_ms}ms`;
+    
+    let html = "";
+    data.results.forEach(r => {
+      const pct = Math.round(r.score * 100);
+      const kws = r.keywords.slice(0, 5).map(k => `<span class="kp-kw">${k}</span>`).join("");
+      html += `
+        <div class="kp-item">
+          <span class="kp-rank">Top ${r.rank}</span>
+          <div class="kp-name">${r.name}</div>
+          <div class="kp-summary">${r.summary}</div>
+          <div class="kp-meta">${kws}</div>
+          <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+          <div class="score-text">综合得分: ${r.score} &nbsp;|&nbsp; BERT: ${r.sbert_score} &nbsp;|&nbsp; BM25: ${r.bm25_score}</div>
+        </div>`;
+    });
+    document.getElementById("kpResults").innerHTML = html;
+  } catch(e) {
+    document.getElementById("kpResults").innerHTML = '<div class="empty">❌ 请求失败，请检查服务器</div>';
+  }
+}
+
+async function doRecommend() {
+  const query = getQuery();
+  if (!query) { alert("请输入题目文本"); return; }
+  
+  document.getElementById("recResults").innerHTML = '<div class="loading">⏳ 推荐中...</div>';
+  document.getElementById("recTag").textContent = "推荐中...";
+  
+  try {
+    const resp = await fetch(API_BASE + "/api/recommend", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ query, k: getK() })
+    });
+    const data = await resp.json();
+    
+    if (data.error) {
+      document.getElementById("recResults").innerHTML = `<div class="empty">❌ ${data.error}</div>`;
+      return;
+    }
+    
+    const kpHint = data.matched_kps.length > 0 
+      ? `<div style="font-size:12px;color:#64748b;margin-bottom:10px;">🎯 匹配KP: ${data.matched_kps.join(" / ")} &nbsp;|&nbsp; 候选题: ${data.candidate_count}道 &nbsp;|&nbsp; ${data.elapsed_ms}ms</div>`
+      : "";
+    
+    let html = kpHint;
+    data.results.forEach(r => {
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const choicesHtml = r.choices.map((c, i) => 
+        `<div class="q-choice ${i === r.ans ? 'correct' : ''}">${letters[i]}. ${c}</div>`
+      ).join("");
+      html += `
+        <div class="q-item">
+          <span class="q-rank">Top ${r.rank}</span>
+          <div class="q-content">${r.content}</div>
+          <div class="q-choices">${choicesHtml}</div>
+          <div class="q-origin">${r.origin}</div>
+          <div class="q-kps">${r.kp_ids.map(id => `<span class="q-kp-tag">KP${id}</span>`).join("")}</div>
+        </div>`;
+    });
+    document.getElementById("recResults").innerHTML = html;
+    document.getElementById("recTag").textContent = `KP过滤 + SBERT · ${data.elapsed_ms}ms`;
+  } catch(e) {
+    document.getElementById("recResults").innerHTML = '<div class="empty">❌ 请求失败，请检查服务器</div>';
+  }
+}
+
+// 支持回车快捷键（Ctrl+Enter 触发溯源）
+document.getElementById("queryInput").addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.key === "Enter") doKpTrace();
+});
+</script>
+</body>
+</html>

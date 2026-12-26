@@ -1,0 +1,4 @@
+transformers>=4.41.0
+accelerate>=0.30.0
+bitsandbytes>=0.43.0
+torch  # 建议与 CUDA 版本匹配的 PyTorch

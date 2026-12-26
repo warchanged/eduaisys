@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>带表格数学题 AI 解答模型展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .loader { border-top-color: #3498db; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+
+<style id="demo-home-style">
+  .demo-home-link {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff !important;
+    text-decoration: none;
+    font: 700 14px/1.2 "Microsoft YaHei", Arial, sans-serif;
+    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.28);
+  }
+  .demo-home-link:hover { filter: brightness(1.05); }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<a class="demo-home-link" href="/">返回主界面</a>
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">带表格数学题 AI 解答系统</h1>
+            <!--<p class="text-gray-600 mt-2">基于 TableFormer + MWP-BERT 架构的端到端推理演示</p>-->
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-4 border-l-4 border-blue-500 pl-2">图片上传</h2>
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center" id="drop-zone">
+                    <input type="file" id="file-input" class="hidden" accept="image/png,image/jpeg,image/jpg">
+                    <label for="file-input" class="cursor-pointer">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="mt-2 text-sm text-gray-600">点击或拖拽数学题图片至此处</p>
+                    </label>
+                </div>
+                <div id="preview-container" class="mt-4 hidden">
+                    <p class="text-sm font-medium text-gray-700 mb-2">图片预览：</p>
+                    <img id="image-preview" src="#" alt="预览" class="max-h-64 mx-auto rounded shadow">
+                </div>
+                <button id="solve-btn" class="w-full mt-6 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition disabled:bg-gray-400" disabled>
+                    开始解答
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md min-h-[400px] flex flex-col">
+                <h2 class="text-xl font-semibold mb-4 border-l-4 border-green-500 pl-2">解答结果</h2>
+
+                <div id="loading" class="hidden flex-grow flex flex-col items-center justify-center">
+                    <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+                    <p class="text-gray-500 text-sm">正在运行推理流水线 (OCR -> Solver)...</p>
+                </div>
+
+                <div id="result-content" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">预测公式</label>
+                        <p id="res-exp" class="text-blue-700 font-mono text-lg bg-blue-50 p-2 rounded mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">计算答案</label>
+                        <p id="res-ans" class="text-green-700 text-2xl font-bold bg-green-50 p-2 rounded mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">识别文本</label>
+                        <p id="res-text" class="text-gray-800 bg-gray-50 p-2 rounded mt-1"></p>
+                    </div>
+                    <!-- 表格展示区域（新增） -->
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-bold text-gray-500 uppercase">表格数据</label>
+                            <button id="toggle-json-btn" class="text-xs text-blue-600 hover:underline">显示 JSON</button>
+                        </div>
+                        <!-- 渲染的表格 -->
+                        <div id="res-table" class="mt-2 overflow-x-auto"></div>
+                        <!-- 原始 JSON（默认隐藏） -->
+                        <pre id="res-json" class="text-[10px] bg-gray-900 text-green-400 p-3 rounded mt-2 overflow-x-auto hidden"></pre>
+                    </div>
+                </div>
+
+                <div id="placeholder" class="flex-grow flex items-center justify-center text-gray-400 italic">
+                    等待上传图片进行分析
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const solveBtn = document.getElementById('solve-btn');
+        const preview = document.getElementById('image-preview');
+        const previewContainer = document.getElementById('preview-container');
+
+        const resultContent = document.getElementById('result-content');
+        const loading = document.getElementById('loading');
+        const placeholder = document.getElementById('placeholder');
+
+        // 表格渲染函数（带 HTML 转义）
+        function renderTable(tableData) {
+            if (!tableData || tableData.length === 0) {
+                return '<p class="text-gray-500 italic">无表格数据</p>';
+            }
+            let html = '<table class="min-w-full border-collapse border border-gray-300">';
+            tableData.forEach((row, rowIndex) => {
+                html += '<tr>';
+                row.forEach(cell => {
+                    // 简单转义防止 XSS
+                    const safeCell = String(cell).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    if (rowIndex === 0) {
+                        // 第一行作为表头
+                        html += `<th class="border border-gray-300 bg-gray-100 px-4 py-2 text-left font-semibold">${safeCell}</th>`;
+                    } else {
+                        html += `<td class="border border-gray-300 px-4 py-2">${safeCell}</td>`;
+                    }
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            return html;
+        }
+
+        // 处理图片预览
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                    solveBtn.disabled = false;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 提交后端
+        solveBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            // 切换 UI 状态
+            solveBtn.disabled = true;
+            placeholder.classList.add('hidden');
+            resultContent.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                // 调用 FastAPI 接口
+                const response = await fetch('https://u594297-9b13-d06bbc23.westc.seetacloud.com:8443/api/v1/solve', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                let res;
+                try {
+                    res = text ? JSON.parse(text) : {};
+                } catch (parseError) {
+                    throw new Error(`接口返回非 JSON：${text.slice(0, 300)}`);
+                }
+
+                if (!response.ok) {
+                    throw new Error(res.detail || res.message || res.error || `HTTP ${response.status}`);
+                }
+
+                if (res.status === 'success') {
+                    const data = res.data;
+                    document.getElementById('res-text').textContent = data.structured_data.problem_text;
+                    document.getElementById('res-exp').textContent = data.expression;
+                    document.getElementById('res-ans').textContent = data.answer;
+
+                    // 渲染表格
+                    const tableContainer = document.getElementById('res-table');
+                    tableContainer.innerHTML = renderTable(data.structured_data.table);
+
+                    // 设置 JSON 内容（用于切换显示）
+                    document.getElementById('res-json').textContent = JSON.stringify(data.structured_data.table, null, 2);
+
+                    resultContent.classList.remove('hidden');
+                } else {
+                    alert('解答失败: ' + (res.message || res.detail || res.error || JSON.stringify(res)));
+                }
+            } catch (error) {
+                console.error(error);
+                alert('调用失败：' + (error && error.message ? error.message : String(error)));
+            } finally {
+                loading.classList.add('hidden');
+                solveBtn.disabled = false;
+            }
+        });
+
+        // JSON 切换按钮逻辑
+        const toggleBtn = document.getElementById('toggle-json-btn');
+        const jsonPre = document.getElementById('res-json');
+        toggleBtn.addEventListener('click', function() {
+            if (jsonPre.classList.contains('hidden')) {
+                jsonPre.classList.remove('hidden');
+                toggleBtn.textContent = '隐藏 JSON';
+            } else {
+                jsonPre.classList.add('hidden');
+                toggleBtn.textContent = '显示 JSON';
+            }
+        });
+    </script>
+</body>
+</html>

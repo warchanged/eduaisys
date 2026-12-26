@@ -1,0 +1,28 @@
+
+===== structured_prompt | 洋务运动 | idx=0 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "洋务运动",
+  "question": "洋务运动的口号是什么？",
+  "options": {
+    "A": "自强求富",
+    "B": "民主科学",
+    "C": "扶清灭洋",
+    "D": "三民主义"
+  },
+  "answer": "A",
+  "analysis": "洋务运动的口号是'自强求富'"
+}
+
+===== structured_prompt | 洋务运动 | idx=1 | attempt=0 | mode=manual_qwen_chat =====
+{
+  "knowledge_point": "洋务运动",
+  "question": "洋务运动的主要目的是什么?",
+  "options": {
+    "A": "自强求富",
+    "B": "推翻清朝统治",
+    "C": "发展资本主义",
+    "D": "抵御外来侵略"
+  },
+  "answer": "A",
+  "analysis": "洋务运动的主要目的是通过学习西方先进的科技和制度，实现中国的富强和独立。"
+}

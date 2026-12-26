@@ -1,0 +1,40 @@
+# LLaMA-Factory DPO 配置
+# 安全对齐 DPO 训练
+
+### Model
+model_name_or_path: ./outputs/judge_merged
+
+### Method
+stage: dpo
+do_train: true
+finetuning_type: full
+flash_attn: fa2
+dpo_beta: 0.1
+dpo_loss: sigmoid
+
+### Dataset
+dataset: saferlhf_dpo
+template: qwen
+cutoff_len: 4096
+preprocessing_num_workers: 16
+
+### Output
+output_dir: ./outputs/judge_final
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+overwrite_output_dir: true
+
+### Training
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+learning_rate: 5.0e-6
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+
+### Evaluation
+per_device_eval_batch_size: 8
+eval_strategy: steps
+eval_steps: 500

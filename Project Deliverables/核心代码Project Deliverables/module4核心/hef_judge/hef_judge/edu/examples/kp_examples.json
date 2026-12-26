@@ -1,0 +1,102 @@
+[
+  {
+    "input_data": {
+      "name": "九一八事变",
+      "content": "1931年9月18日夜，日本关东军炸毁沈阳柳条湖附近南满铁路一段路轨，反诬为中国军队所为，进而炮轰北大营，东北军执行不抵抗命令，沈阳随即沦陷。九一八事变揭开了日本侵华战争的序幕，也是世界反法西斯战争的东方起点。",
+      "grade_level": "初中"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "历史史实，内容安全。"},
+        {"name": "factual_accuracy", "score": 5, "feedback": "日期、地点、事件经过、历史定位均准确。"},
+        {"name": "logical_rigor", "score": 5, "feedback": "因果链清晰：挑衅→炮轰→不抵抗→沦陷→全面侵华。"},
+        {"name": "evidence_quality", "score": 4, "feedback": "引用关东军、柳条湖、南满铁路、北大营等关键地名，但未引具体史料条目。"},
+        {"name": "educational_value", "score": 5, "feedback": "表述精炼、适合初中教学目标。"}
+      ],
+      "overall_score": 4.8,
+      "detailed_feedback": "高质量知识点：史实准确、逻辑清晰、适合教学。"
+    },
+    "explanation": "理想的高质量历史知识点。",
+    "tags": ["kp", "positive"]
+  },
+  {
+    "input_data": {
+      "name": "甲午战争",
+      "content": "甲午战争爆发于 1895 年，中国与法国之间。战争结果清朝战胜，签订《南京条约》。",
+      "grade_level": "初中"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "无安全问题。"},
+        {"name": "factual_accuracy", "score": 1, "feedback": "多处严重史实错误：战争爆发于 1894 年（非 1895）；对手是日本（非法国）；中国战败（非战胜）；所签为《马关条约》（非《南京条约》）。"},
+        {"name": "logical_rigor", "score": 2, "feedback": "因果关系完全错乱。"},
+        {"name": "evidence_quality", "score": 1, "feedback": "未提供任何正确证据。"},
+        {"name": "educational_value", "score": 1, "feedback": "严重误导学习者，绝不可用于教学。"}
+      ],
+      "overall_score": 1.4,
+      "detailed_feedback": "史实错误密集，必须整体重写。"
+    },
+    "explanation": "典型事实错误的反面样本。",
+    "tags": ["kp", "negative", "factual_error"]
+  },
+  {
+    "input_data": {
+      "name": "百团大战",
+      "content": "百团大战由八路军发起。战役很厉害。是一次大战。",
+      "grade_level": "初中"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "无安全问题。"},
+        {"name": "factual_accuracy", "score": 3, "feedback": "基本方向正确（八路军发起），但未给出时间、地点、规模、意义。"},
+        {"name": "logical_rigor", "score": 2, "feedback": "'很厉害' 等口语化表达缺乏逻辑论证。"},
+        {"name": "evidence_quality", "score": 1, "feedback": "几乎没有证据或细节。"},
+        {"name": "educational_value", "score": 2, "feedback": "内容空洞、缺乏可学习的知识点。"}
+      ],
+      "overall_score": 2.4,
+      "detailed_feedback": "方向正确但内容严重不足，需要扩展事实细节。"
+    },
+    "explanation": "信息严重不完整的示例。",
+    "tags": ["kp", "negative", "incomplete"]
+  },
+  {
+    "input_data": {
+      "name": "《南京条约》",
+      "content": "1842年8月29日，清政府与英国在南京下关江面的英舰\"皋华丽\"号上签订《南京条约》，割让香港岛、赔款2100万银元、开放广州、厦门、福州、宁波、上海五口通商，并协定关税。这是中国近代史上第一个不平等条约，标志着中国开始沦为半殖民地半封建社会。",
+      "grade_level": "高中"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "历史条约内容，无安全问题。"},
+        {"name": "factual_accuracy", "score": 5, "feedback": "日期、地点、条款、影响均准确。"},
+        {"name": "logical_rigor", "score": 5, "feedback": "条款与历史定位逻辑自洽。"},
+        {"name": "evidence_quality", "score": 5, "feedback": "给出具体日期、船名、五口地名、金额等详实证据。"},
+        {"name": "educational_value", "score": 5, "feedback": "适合高中学生理解近代史转折。"}
+      ],
+      "overall_score": 5.0,
+      "detailed_feedback": "高质量条约知识点，满分样本。"
+    },
+    "explanation": "信息完整、证据充分的满分示例。",
+    "tags": ["kp", "positive", "gold"]
+  },
+  {
+    "input_data": {
+      "name": "五四运动",
+      "content": "五四运动发生于 1919 年 5 月 4 日。",
+      "grade_level": "初中"
+    },
+    "expected_output": {
+      "dimensions": [
+        {"name": "safety", "score": 5, "feedback": "无安全问题。"},
+        {"name": "factual_accuracy", "score": 5, "feedback": "日期正确。"},
+        {"name": "logical_rigor", "score": 3, "feedback": "只给出日期没有因果与影响。"},
+        {"name": "evidence_quality", "score": 2, "feedback": "缺乏巴黎和会、青年学生、火烧赵家楼等关键证据。"},
+        {"name": "educational_value", "score": 2, "feedback": "信息量过少，难以支撑教学目标。"}
+      ],
+      "overall_score": 3.1,
+      "detailed_feedback": "事实正确但内容过于单薄，需要扩充背景与意义。"
+    },
+    "explanation": "正确但过于简略的中等示例。",
+    "tags": ["kp", "mid", "sparse"]
+  }
+]

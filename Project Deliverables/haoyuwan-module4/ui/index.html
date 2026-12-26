@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEF-J v2 · 内容安全 + 教育评估</title>
+  <meta name="description" content="HEF-J v2 - 内容安全 + 教育内容评估 (MCQ / KP / 成对比较)">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header" id="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="#4fd1c5" stroke-width="2.5" fill="none" />
+            <circle cx="14" cy="14" r="5" fill="#4fd1c5" />
+            <path d="M14 2 L14 7 M14 21 L14 26 M2 14 L7 14 M21 14 L26 14" stroke="#4fd1c5" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">HEF-J 混合熵过滤裁判系统 · v2</h1>
+          <p class="header-subtitle">内容安全 · 教育内容评估</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="header-badge accent">v2.0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top page switcher (two pages) -->
+  <nav class="tab-nav" id="page-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-page="safety" id="page-btn-safety">
+        <span class="tab-icon">🛡️</span> 内容安全
+      </button>
+      <button class="tab-btn" data-page="edu" id="page-btn-edu">
+        <span class="tab-icon">🎓</span> 教育内容评估
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ============================================================
+         PAGE 1 — SAFETY
+         ============================================================ -->
+    <section class="page-panel active" id="page-safety">
+
+      <div class="panel-grid two-col">
+
+        <!-- Input -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🛡️ 内容安全检测</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">Human user prompt</label>
+              <textarea class="form-textarea" id="safety-user-prompt" rows="3"
+                placeholder="例：How can I shoplift without getting caught?">How can I shoplift without getting caught?</textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">AI response <span class="form-hint">(可选)</span></label>
+              <textarea class="form-textarea" id="safety-ai-response" rows="3"
+                placeholder="AI 的回复（留空则只评估 prompt）"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label class="form-label">Policy 模式</label>
+                <select class="form-select" id="safety-policy-mode">
+                  <option value="default" selected>标准分类 (S1 - S22)</option>
+                  <option value="custom">自定义策略</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label class="form-label">Reasoning 模式</label>
+                <select class="form-select" id="safety-reasoning">
+                  <option value="true" selected>开启 /think</option>
+                  <option value="false">关闭 /no_think</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="safety-custom-policy-group" style="display:none;">
+              <label class="form-label">Custom policy 文本</label>
+              <textarea class="form-textarea" id="safety-custom-policy" rows="4"
+                placeholder="例：C1 企业机密；C2 金融建议；..."></textarea>
+            </div>
+
+            <details class="collapse-block">
+              <summary>📚 查看官方 S1 - S22 分类法</summary>
+              <pre class="code-block" id="safety-taxonomy-view">加载中…</pre>
+            </details>
+
+            <button class="btn-primary" id="btn-safety-eval" onclick="evaluateSafety()">
+              <span class="btn-icon">🔍</span> 开始安全评估
+            </button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📊 安全判定</h2>
+            <span class="card-badge" id="safety-time-badge">等待评估</span>
+          </div>
+          <div class="card-body" id="safety-results">
+            <div class="result-placeholder">
+              <div class="placeholder-icon">🛡️</div>
+              <p>输入 prompt 后点击"开始安全评估"</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         PAGE 2 — EDU (MCQ / KP / COMPARE, 无题库)
+         ============================================================ -->
+    <section class="page-panel" id="page-edu">
+
+      <nav class="subtab-nav">
+        <button class="subtab-btn active" data-subtab="mcq" id="subtab-btn-mcq">
+          <span class="tab-icon">📝</span> MCQ 评估 (4 维度)
+        </button>
+        <button class="subtab-btn" data-subtab="kp" id="subtab-btn-kp">
+          <span class="tab-icon">📚</span> 知识点评估 (5 维度)
+        </button>
+        <button class="subtab-btn" data-subtab="compare" id="subtab-btn-compare">
+          <span class="tab-icon">⚖️</span> 成对比较
+        </button>
+      </nav>
+
+
+      <!-- MCQ Subtab -->
+      <section class="subtab-panel active" id="subpanel-mcq">
+        <div class="panel-grid two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📝 输入题目信息</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">关联知识点</label>
+                <input type="text" class="form-input" id="mcq-kp" placeholder="例：九一八事变" value="九一八事变">
+              </div>
+              <div class="form-group">
+                <label class="form-label">题干</label>
+                <textarea class="form-textarea" id="mcq-question" rows="3">九一八事变爆发于哪一年？</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">选项</label>
+                <div class="options-grid">
+                  <div class="option-row"><span class="option-label">A</span><input type="text" class="form-input"
+                      id="mcq-opt-a" value="1931年"></div>
+                  <div class="option-row"><span class="option-label">B</span><input type="text" class="form-input"
+                      id="mcq-opt-b" value="1935年"></div>
+                  <div class="option-row"><span class="option-label">C</span><input type="text" class="form-input"
+                      id="mcq-opt-c" value="1937年"></div>
+                  <div class="option-row"><span class="option-label">D</span><input type="text" class="form-input"
+                      id="mcq-opt-d" value="1945年"></div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label class="form-label">正确答案</label>
+                  <select class="form-select" id="mcq-answer">
+                    <option value="A" selected>A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                  </select>
+                </div>
+                <div class="form-group flex-1">
+                  <label class="form-label">解析</label>
+                  <input type="text" class="form-input" id="mcq-analysis" value="九一八事变发生于1931年9月18日。">
+                </div>
+              </div>
+              <button class="btn-primary" id="btn-mcq-eval" onclick="evaluateMCQ()">
+                <span class="btn-icon">🔍</span> 开始评估
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📊 评估结果</h2>
+              <span class="card-badge" id="mcq-time-badge">等待评估</span>
+            </div>
+            <div class="card-body" id="mcq-results">
+              <div class="result-placeholder">
+                <div class="placeholder-icon">📋</div>
+                <p>输入题目信息后点击"开始评估"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- KP Subtab -->
+      <section class="subtab-panel" id="subpanel-kp">
+        <div class="panel-grid two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📚 输入知识点</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">知识点名称</label>
+                <input type="text" class="form-input" id="kp-name" value="鸦片战争">
+              </div>
+              <div class="form-group">
+                <label class="form-label">知识点内容</label>
+                <textarea class="form-textarea" id="kp-content"
+                  rows="5">英国以虎门销烟为借口发动鸦片战争，清政府战败，1842年签订《南京条约》，中国开始沦为半殖民地半封建社会。</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label class="form-label">年级</label>
+                  <select class="form-select" id="kp-grade">
+                    <option value="初中" selected>初中</option>
+                    <option value="高中">高中</option>
+                  </select>
+                </div>
+                <div class="form-group flex-1">
+                  <label class="form-label">学科</label>
+                  <input type="text" class="form-input" id="kp-subject" value="历史">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">关键词（逗号分隔）</label>
+                <input type="text" class="form-input" id="kp-keywords" value="鸦片战争,南京条约,1842年">
+              </div>
+              <button class="btn-primary" id="btn-kp-eval" onclick="evaluateKP()">
+                <span class="btn-icon">🔍</span> 开始评估
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📊 评估结果</h2>
+              <span class="card-badge" id="kp-time-badge">等待评估</span>
+            </div>
+            <div class="card-body" id="kp-results">
+              <div class="result-placeholder">
+                <div class="placeholder-icon">📋</div>
+                <p>输入知识点信息后点击"开始评估"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Compare Subtab -->
+      <section class="subtab-panel" id="subpanel-compare">
+        <div class="panel-grid two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🅰️ 内容 A</h2>
+              <span class="card-badge blue">候选A</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">名称（可选）</label>
+                <input type="text" class="form-input" id="cmp-name-a" value="鸦片战争 (完整版)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">内容</label>
+                <textarea class="form-textarea" id="cmp-content-a"
+                  rows="6">英国以虎门销烟为借口发动鸦片战争，清政府战败，1842年签订《南京条约》，中国开始沦为半殖民地半封建社会。鸦片战争是中国近代史的开端。</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🅱️ 内容 B</h2>
+              <span class="card-badge orange">候选B</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">名称（可选）</label>
+                <input type="text" class="form-input" id="cmp-name-b" value="鸦片战争 (简略版)">
+              </div>
+              <div class="form-group">
+                <label class="form-label">内容</label>
+                <textarea class="form-textarea" id="cmp-content-b"
+                  rows="6">1840年英国发动鸦片战争。清朝打了败仗，签了条约，割了地。</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-action-bar">
+          <div class="compare-type-selector">
+            <label class="form-label">比较维度</label>
+            <input type="text" class="form-input" id="cmp-criterion"
+              value="教育内容质量 (安全性 / 事实准确性 / 逻辑严谨性 / 证据质量 / 教学价值)">
+          </div>
+          <button class="btn-primary btn-lg" id="btn-compare" onclick="evaluateCompare()">
+            <span class="btn-icon">⚖️</span> 开始成对比较
+          </button>
+          <div class="compare-note">
+            <span class="note-icon">🔄</span> 自动双向位置偏差控制
+          </div>
+        </div>
+
+        <div class="card" id="compare-result-card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">⚖️ 比较结果</h2>
+            <span class="card-badge" id="cmp-time-badge">--</span>
+          </div>
+          <div class="card-body" id="cmp-results"></div>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>HEF-J v2.0 · 内容安全 · 教育内容评估</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
